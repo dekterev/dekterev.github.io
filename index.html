@@ -27,7 +27,13 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:2.4rem;l
 .title{margin:8px 0 0;font-size:1.05rem;color:var(--muted)}
 .contact{list-style:none;margin:0;padding:0;text-align:right;font-size:.92rem;line-height:1.7}
 .contact li{white-space:nowrap}
-.download{display:inline-block;margin-top:10px;padding:7px 14px;border:1px solid var(--navy);color:var(--navy);font-weight:600;font-size:.9rem;letter-spacing:.02em}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.controls{display:flex;gap:8px;align-items:stretch}
+.toggle{display:inline-flex;border:1px solid var(--navy)}
+.toggle button{font:inherit;font-size:.9rem;font-weight:600;letter-spacing:.02em;padding:7px 12px;border:0;background:transparent;color:var(--navy);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+body.short .full{display:none}
+.download{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--navy);color:var(--navy);font-weight:600;font-size:.9rem;letter-spacing:.02em}
 .download:hover{background:var(--navy);color:var(--paper)}
 h2{font-family:"Source Serif 4",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;font-size:1.15rem;font-weight:600;color:var(--navy);margin:30px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
 .summary{margin:0;font-size:1.02rem}
@@ -44,11 +50,11 @@ b{font-weight:600}
 .projects .job h3 a{border:0}
 .note{margin:-4px 0 16px;color:var(--muted);font-size:.95rem}
 .case{margin-bottom:26px}
-.case-grid{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:8px 0 0}
+.case-grid{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin:8px 0 0}
 .case-grid dt{font-family:"Source Serif 4",Georgia,serif;font-variant:small-caps;letter-spacing:.04em;color:var(--navy);font-weight:600}
 .case-grid dd{margin:0}
 @media (max-width:700px){.case-grid{grid-template-columns:1fr;gap:2px}.case-grid dd{margin-bottom:8px}}
-.skills{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;margin:0}
+.skills{display:grid;grid-template-columns:180px 1fr;gap:6px 18px;margin:0}
 .skills dt{font-weight:600}
 .skills dd{margin:0}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
@@ -56,13 +62,14 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   .sheet{margin:0;padding:32px 16px 28px;box-shadow:none}
   header{grid-template-columns:1fr;gap:14px}
   .contact{text-align:left}
+  .side{align-items:flex-start}
   .contact li{white-space:normal;overflow-wrap:anywhere}
   h1{font-size:2rem}
   .job-head{flex-direction:column;gap:0}
   .skills{grid-template-columns:1fr;gap:0}
   .skills dd{margin-bottom:8px}
 }
-@media print{body{background:#fff}.sheet{margin:0;box-shadow:none;padding:0}.download,footer{display:none}}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none;padding:0}.controls,footer{display:none}}
 </style>
 </head>
 <body>
@@ -72,14 +79,20 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <h1>Andrei Dekterev</h1>
     <p class="title">Frontend / Product Engineer · Vue 3 / Nuxt · React · TypeScript · Node.js</p>
   </div>
-  <div>
+  <div class="side">
     <ul class="contact">
       <li><a href="mailto:avdekterev@gmail.com">avdekterev@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/dekterev">linkedin.com/in/dekterev</a></li>
       <li><a href="https://github.com/dekterev">github.com/dekterev</a></li>
       <li>Remote · full-time or contract</li>
     </ul>
-    <a class="download" href="Andrei_Dekterev_CV.pdf" download>Download CV (PDF)</a>
+    <div class="controls">
+      <div class="toggle" role="group" aria-label="Page version">
+        <button type="button" data-v="short" aria-pressed="false">Short</button>
+        <button type="button" data-v="full" aria-pressed="true">Full</button>
+      </div>
+      <a class="download" href="Andrei_Dekterev_CV.pdf" download>Download CV (PDF)</a>
+    </div>
   </div>
 </header>
 
@@ -95,10 +108,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <p class="where">Remote · sports media platform, 10M+ monthly users · Vue 3, Nuxt, TypeScript</p>
     <ul>
       <li>Re-architected dependency management across the Module Federation widget platform: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b>. Defined the widget ↔ host dependency contract.</li>
-      <li>Delivered short posts end to end: create, edit and view flows, deep links, comments and analytics; brought them to the home page as a carousel on a backend-driven feed.</li>
+      <li class="full">Delivered short posts end to end: create, edit and view flows, deep links, comments and analytics; brought them to the home page as a carousel on a backend-driven feed.</li>
       <li>Built the recommendation widget and rolled out a new recommender to the full audience through an A/B split.</li>
-      <li>Built the 2026 home page redesign: a layout template other teams plug widgets into, a top-stories block with SEO markup, and a feed with lazy loading and infinite scroll.</li>
-      <li>Built a Node.js service that consumes content events from RabbitMQ and purges matching Varnish cache entries.</li>
+      <li class="full">Built the 2026 home page redesign: a layout template other teams plug widgets into, a top-stories block with SEO markup, and a feed with lazy loading and infinite scroll.</li>
+      <li class="full">Built a Node.js service that consumes content events from RabbitMQ and purges matching Varnish cache entries.</li>
       <li>Built the team's AI-agent tooling (Claude Code skills for releases, stage deploys and pre-QA checks) and a release dashboard used by all 15 frontend engineers; stood in for the team lead.</li>
     </ul>
   </article>
@@ -108,7 +121,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <ul>
       <li>Led a frontend team of five: planning, code review, onboarding, coordination with product and backend.</li>
       <li>Built the viewer web app serving <b>up to 100,000 concurrent viewers</b> per match; cut video load time ~30%.</li>
-      <li>Developed the frontend of the OpenID-based sign-in and authentication services.</li>
+      <li class="full">Developed the frontend of the OpenID-based sign-in and authentication services.</li>
     </ul>
   </article>
   <article class="job">
@@ -136,7 +149,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <p class="where">Freediving school in Phuket, run with a partner · Nuxt 3 SSR, EN / RU / TH, Telegram bot, Umami, Google Search Console</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Inquiries came from the site, Instagram, Telegram and WhatsApp and were lost between chats; nobody knew which pages or ads produced students, or how fast leads got an answer.</dd>
-      <dt>What I did</dt><dd><ul>
+      <dt class="full">What I did</dt><dd class="full"><ul>
         <li><b>Lead funnel:</b> every form and chat lands in one CRM; each new lead pings the team in Telegram with WhatsApp / Telegram reply buttons and the page it came from, and contact-form leads get a “continue in Telegram” link that ties their chat to the CRM record.</li>
         <li><b>Analytics:</b> Umami events on lead and contact clicks; a daily Telegram report (site, Instagram, CRM, channel) and weekly / monthly reports for the team: inquiries, reply time and pipeline value from leads priced by course.</li>
         <li><b>Growth via SEO:</b> blog in three languages targeting top search queries (course comparisons, certification guides, FAQ schema), then a weekly loop that rewrites up to 5 titles from Search Console data and auto-reverts changes that don't help.</li>
@@ -152,7 +165,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <p class="where">PTE / IELTS / CELPIP prep · Nuxt 4, Nitro, SQLite / Drizzle, LLM scoring, Stripe, Docker</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Test-prep apps sell big question banks and subscriptions but don't tell learners where they stand or what to do today; score “predictions” are often a single optimistic number.</dd>
-      <dt>Product decisions</dt><dd><ul>
+      <dt class="full">Product decisions</dt><dd class="full"><ul>
         <li><b>Activation first:</b> the first answer is one tap away (no microphone or sign-up needed), followed by a diagnostic and a daily plan back from the exam date.</li>
         <li><b>Honest scoring as a feature:</b> scores always come as a range with confidence; pronunciation without a per-phoneme provider is labelled preliminary.</li>
         <li><b>Pricing:</b> free Starter tier, one-time passes instead of subscriptions, the shortest pass that covers the learner's exam date is recommended; the 7-day pass was pulled from sale so the most expensive price per day doesn't land on the person who has no choice; a $5 diagnostic report credited towards a pass bought within a week (tripwire).</li>
@@ -167,7 +180,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <p class="where">Python FastAPI, Vue 3, Telegram bot, LLM with multi-provider fallback</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Thai property and car auctions are spread over many sites in Thai; buyers can't watch them all.</dd>
-      <dt>What I did</dt><dd>Aggregated the sources; users describe what they want in plain words and an LLM turns it into filters grounded in real catalogue values (a deterministic parser first, model guesses snapped to real data), then scores new lots and sends matches to Telegram.</dd>
+      <dt class="full">What I did</dt><dd class="full">Aggregated the sources; users describe what they want in plain words and an LLM turns it into filters grounded in real catalogue values (a deterministic parser first, model guesses snapped to real data), then scores new lots and sends matches to Telegram.</dd>
       <dt>Result</dt><dd><b>58 users, 24 active search profiles, 5,000–7,000 matches delivered a week.</b> Next: first paying users (goal: 3 by February 2027).</dd>
     </dl>
   </article>
@@ -190,5 +203,19 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <footer><span>Andrei Dekterev · Frontend / Product Engineer</span><a href="Andrei_Dekterev_CV.pdf" download>CV (PDF)</a></footer>
 </main>
+<script>
+(function(){
+  var KEY='cv-version', btns=document.querySelectorAll('.toggle button');
+  function set(v){
+    document.body.classList.toggle('short', v==='short');
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.v===v))});
+    try{localStorage.setItem(KEY,v)}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('v'), saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  set(q==='short'||q==='full'?q:(saved||'full'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+})();
+</script>
 </body>
 </html>
