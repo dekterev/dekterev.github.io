@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrei Dekterev — Frontend / Product Engineer</title>
+<meta name="description" content="Frontend / product engineer: Vue 3 / Nuxt, React, TypeScript, Node.js. Products for 10M+ monthly users, AI-agent dev tooling, three own products in production.">
+<meta property="og:title" content="Andrei Dekterev — Frontend / Product Engineer">
+<meta property="og:description" content="Vue 3 / Nuxt, React, TypeScript, Node.js. Products for 10M+ monthly users. CV and projects.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f6feb'/><text x='16' y='22' font-family='system-ui' font-size='15' font-weight='700' fill='white' text-anchor='middle'>AD</text></svg>">
+<style>
+:root{--bg:#fbfbfa;--fg:#1c1c1e;--muted:#5f6368;--line:#e6e6e3;--card:#ffffff;--accent:#1f6feb;--accent-fg:#fff;--chip:#f0f1f3}
+@media (prefers-color-scheme:dark){:root{--bg:#111214;--fg:#ececec;--muted:#a0a4ab;--line:#2a2c30;--card:#17181b;--accent:#4c8dff;--accent-fg:#0b0c0e;--chip:#22242a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+a{color:var(--accent);text-underline-offset:3px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:48px 0 16px;font-weight:600}
+.role{font-size:1.1rem;color:var(--muted);margin:0 0 20px}
+.lead{font-size:1.08rem;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:1.35rem;letter-spacing:-.01em}
+.stat span{font-size:.85rem;color:var(--muted)}
+.job{padding:18px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job h3{margin:0;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:4px 0}
+.projects{display:grid;gap:12px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.project h3{margin:0 0 4px;font-size:1rem}
+.project p{margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:.82rem}
+.skills dt{font-weight:600;margin-top:10px}
+.skills dd{margin:2px 0 0;color:var(--muted)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:560px){main{padding:36px 16px 56px}h1{font-size:1.75rem}.stats{grid-template-columns:1fr}}
+@media print{.actions,footer{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Andrei Dekterev</h1>
+  <p class="role">Frontend / Product Engineer · Vue 3 / Nuxt · React · TypeScript · Node.js</p>
+  <p class="lead">I build frontend for products used by millions of people. Seven years shipping features end to end, from platform architecture to the last pixel, and building the AI-agent tooling my team releases with. I also run three products of my own in production. Open to remote roles, full-time or contract.</p>
+  <div class="actions">
+    <a class="btn primary" href="Andrei_Dekterev_CV.pdf" download>Download CV (PDF)</a>
+    <a class="btn" href="https://www.linkedin.com/in/dekterev">LinkedIn</a>
+    <a class="btn" href="https://github.com/dekterev">GitHub</a>
+    <a class="btn" href="mailto:avdekterev@gmail.com">Email</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10M+</b><span>monthly users on the platform I built for</span></div>
+    <div class="stat"><b>−90%</b><span>widget bundle size: 897 KB → 88 KB</span></div>
+    <div class="stat"><b>100k</b><span>concurrent viewers on a live video app I led</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Experience</h2>
+  <article class="job">
+    <h3>Frontend Engineer · Sports.ru</h3>
+    <p class="meta">May 2023 – Dec 2026 · Remote · Sports media, 10M+ monthly users · Vue 3, Nuxt, TypeScript</p>
+    <ul>
+      <li>Re-architected dependency management across a Module Federation widget platform: posts widget 897 KB → 88 KB, news widget 2.4 MB → 733 KB.</li>
+      <li>Delivered short posts end to end and the 2026 home page redesign, including a recommendation feed with lazy loading and infinite scroll.</li>
+      <li>Rolled out a new recommender to the full audience through an A/B split.</li>
+      <li>Built the team's AI-agent tooling: Claude Code skills for releases, stage deploys and pre-QA checks, plus a release dashboard used by all 15 frontend engineers.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <h3>Frontend Team Lead · InSports TV</h3>
+    <p class="meta">Oct 2022 – May 2023 · Live sports streaming · React, TypeScript</p>
+    <ul>
+      <li>Led a team of five; built the viewer web app serving up to 100,000 concurrent viewers per match.</li>
+      <li>Cut video load time ~30% through buffering strategy work.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <h3>Senior Web Interface Developer · InstatSport</h3>
+    <p class="meta">Aug 2021 – Oct 2022 · Sports statistics for 1,900+ clubs (acquired by Hudl) · React, TypeScript</p>
+    <ul><li>Real-time match and player statistics UI for international clients; promoted to senior in February 2022.</li></ul>
+  </article>
+  <article class="job">
+    <h3>Full-stack Developer · Freelance</h3>
+    <p class="meta">Jun 2019 – Aug 2021 · E-commerce automation · Node.js, PHP</p>
+    <ul><li>Integrations between online stores and RetailCRM / Simla; sole engineer from requirements to support.</li></ul>
+  </article>
+</section>
+
+<section>
+  <h2>Own products in production</h2>
+  <div class="projects">
+    <div class="project">
+      <h3><a href="https://jongapp.com">Jong</a> — exam prep coach</h3>
+      <p>Measures a learner's level, plans to their exam date and runs daily sessions with instant scoring. Weekly metrics scorecard and an automated SEO loop with auto-revert.</p>
+      <ul class="chips"><li>Nuxt 4</li><li>Nitro</li><li>SQLite / Drizzle</li><li>Docker</li><li>Playwright</li></ul>
+    </div>
+    <div class="project">
+      <h3><a href="https://auction.jongapp.com">Auction Thailand</a> — auction aggregator</h3>
+      <p>Aggregates Thai auctions. An LLM layer with multi-provider fallback scores lots and turns free-text requests into filters grounded in real catalogue values.</p>
+      <ul class="chips"><li>FastAPI</li><li>Vue 3</li><li>Telegram bot</li><li>LLM</li></ul>
+    </div>
+    <div class="project">
+      <h3><a href="https://freedivingphuket.com">ORO Freediving</a> — school site & CRM</h3>
+      <p>SSR site in several languages, a Telegram lead bot and an own CRM, with a white-label version for other schools.</p>
+      <ul class="chips"><li>Nuxt 3</li><li>SSR</li><li>i18n</li><li>CRM</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages & frameworks</dt><dd>TypeScript, JavaScript, Vue 3 / Nuxt, React, Next.js, Node.js, Python (FastAPI)</dd>
+    <dt>Architecture</dt><dd>Micro-frontends (Module Federation), design systems, monorepos (pnpm, Turborepo), SSR, caching / CDN</dd>
+    <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, Vite, Docker, GitLab CI/CD, GitHub Actions, A/B testing</dd>
+    <dt>AI-assisted development</dt><dd>Claude Code agent skills, MCP servers, LLM integrations with fallbacks and evals</dd>
+  </dl>
+</section>
+
+<footer>Andrei Dekterev · <a href="mailto:avdekterev@gmail.com">avdekterev@gmail.com</a> · B.Eng., Izhevsk State Technical University</footer>
+</main>
+</body>
+</html>
