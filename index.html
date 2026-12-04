@@ -7,6 +7,8 @@
 <meta name="description" content="Frontend / product engineer: Vue 3 / Nuxt, React, TypeScript, Node.js. Products for 10M+ monthly users, AI-agent dev tooling, three own products in production.">
 <meta property="og:title" content="Andrei Dekterev — Frontend / Product Engineer">
 <meta property="og:description" content="Vue 3 / Nuxt, React, TypeScript, Node.js. Products for 10M+ monthly users. CV and projects.">
+<link rel="alternate" hreflang="ru" href="https://dekterev.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://dekterev.github.io/">
 <meta property="og:type" content="profile">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a2b4c'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'>AD</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +31,8 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:2.4rem;l
 .contact li{white-space:nowrap}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .controls{display:flex;gap:8px;align-items:stretch}
+.lang{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--navy);color:var(--navy);font-size:.9rem;font-weight:600;text-decoration:none}
+.lang:hover{background:var(--navy);color:var(--paper)}
 .toggle{display:inline-flex;border:1px solid var(--navy)}
 .toggle button{font:inherit;font-size:.9rem;font-weight:600;letter-spacing:.02em;padding:7px 12px;border:0;background:transparent;color:var(--navy);cursor:pointer}
 .toggle button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
@@ -47,7 +51,8 @@ ul{margin:0;padding-left:18px}
 li{margin:3px 0}
 li::marker{color:var(--muted)}
 b{font-weight:600}
-.projects .job h3 a{border:0}
+.projects .job h3 a{border-bottom:1px solid color-mix(in srgb,var(--link) 35%,transparent)}
+a.ext::after{content:" ↗";font-size:.85em}
 .note{margin:-4px 0 16px;color:var(--muted);font-size:.95rem}
 .case{margin-bottom:26px}
 .case-grid{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin:8px 0 0}
@@ -92,6 +97,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
         <button type="button" data-v="short" data-umami-event="version-short" aria-pressed="false">Short</button>
         <button type="button" data-v="full" data-umami-event="version-full" aria-pressed="true">Full</button>
       </div>
+      <a class="lang" href="ru/" lang="ru" hreflang="ru" data-umami-event="lang-ru">RU</a>
       <a class="download" href="Andrei_Dekterev_CV.pdf" download data-umami-event="cv-download">Download CV (PDF)</a>
     </div>
   </div>
@@ -105,7 +111,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 <section>
   <h2>Experience</h2>
   <article class="job">
-    <div class="job-head"><h3>Frontend Engineer <span>· Sports.ru</span></h3><span class="dates">May 2023 – Dec 2026</span></div>
+    <div class="job-head"><h3>Frontend Engineer <span>· <a href="https://www.sports.ru" target="_blank" rel="noopener">Sports.ru</a></span></h3><span class="dates">May 2023 – Dec 2026</span></div>
     <p class="where">Remote · sports media platform, 10M+ monthly users · Vue 3, Nuxt, TypeScript</p>
     <ul>
       <li>Re-architected dependency management across the Module Federation widget platform: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b>. Defined the widget ↔ host dependency contract.</li>
@@ -146,7 +152,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <p class="note">I run these end to end: product decisions, analytics, growth and the code. Numbers are live figures from early December 2026.</p>
 
   <article class="job case">
-    <div class="job-head"><h3><a href="https://freedivingphuket.com">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates">freedivingphuket.com</span></div>
+    <div class="job-head"><h3><a href="https://freedivingphuket.com" target="_blank" rel="noopener">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates"><a class="ext" href="https://freedivingphuket.com" target="_blank" rel="noopener">freedivingphuket.com</a></span></div>
     <p class="where">Freediving school in Phuket, run with a partner · Nuxt 3 SSR, EN / RU / TH, Telegram bot, Umami, Google Search Console</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Inquiries came from the site, Instagram, Telegram and WhatsApp and were lost between chats; nobody knew which pages or ads produced students, or how fast leads got an answer.</dd>
@@ -162,7 +168,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   </article>
 
   <article class="job case">
-    <div class="job-head"><h3><a href="https://jongapp.com">Jong</a> <span>· English exam prep coach</span></h3><span class="dates">jongapp.com</span></div>
+    <div class="job-head"><h3><a href="https://jongapp.com" target="_blank" rel="noopener">Jong</a> <span>· English exam prep coach</span></h3><span class="dates"><a class="ext" href="https://jongapp.com" target="_blank" rel="noopener">jongapp.com</a></span></div>
     <p class="where">PTE / IELTS / CELPIP prep · Nuxt 4, Nitro, SQLite / Drizzle, LLM scoring, Stripe, Docker</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Test-prep apps sell big question banks and subscriptions but don't tell learners where they stand or what to do today; score “predictions” are often a single optimistic number.</dd>
@@ -177,7 +183,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   </article>
 
   <article class="job case">
-    <div class="job-head"><h3><a href="https://auction.jongapp.com">Auction Thailand</a> <span>· auction aggregator & alerts</span></h3><span class="dates">auction.jongapp.com</span></div>
+    <div class="job-head"><h3><a href="https://auction.jongapp.com" target="_blank" rel="noopener">Auction Thailand</a> <span>· auction aggregator & alerts</span></h3><span class="dates"><a class="ext" href="https://auction.jongapp.com" target="_blank" rel="noopener">auction.jongapp.com</a></span></div>
     <p class="where">Python FastAPI, Vue 3, Telegram bot, LLM with multi-provider fallback</p>
     <dl class="case-grid">
       <dt>Problem</dt><dd>Thai property and car auctions are spread over many sites in Thai; buyers can't watch them all.</dd>
