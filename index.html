@@ -42,6 +42,12 @@ li{margin:3px 0}
 li::marker{color:var(--muted)}
 b{font-weight:600}
 .projects .job h3 a{border:0}
+.note{margin:-4px 0 16px;color:var(--muted);font-size:.95rem}
+.case{margin-bottom:26px}
+.case-grid{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:8px 0 0}
+.case-grid dt{font-family:"Source Serif 4",Georgia,serif;font-variant:small-caps;letter-spacing:.04em;color:var(--navy);font-weight:600}
+.case-grid dd{margin:0}
+@media (max-width:700px){.case-grid{grid-template-columns:1fr;gap:2px}.case-grid dd{margin-bottom:8px}}
 .skills{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;margin:0}
 .skills dt{font-weight:600}
 .skills dd{margin:0}
@@ -122,21 +128,48 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 </section>
 
 <section class="projects">
-  <h2>Own Products in Production</h2>
-  <article class="job">
-    <div class="job-head"><h3><a href="https://jongapp.com">Jong</a> <span>· exam prep coach</span></h3><span class="dates">jongapp.com</span></div>
-    <p class="where">Nuxt 4, Nitro, SQLite / Drizzle, Docker, Playwright</p>
-    <ul><li>Measures a learner's level, plans to the exam date and runs daily sessions with instant scoring; weekly metrics scorecard and an automated SEO loop with auto-revert.</li></ul>
+  <h2>Own Products: Product, Growth and Engineering</h2>
+  <p class="note">I run these end to end: product decisions, analytics, growth and the code. Numbers are live figures from early December 2026.</p>
+
+  <article class="job case">
+    <div class="job-head"><h3><a href="https://freedivingphuket.com">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates">freedivingphuket.com</span></div>
+    <p class="where">Freediving school in Phuket, run with a partner · Nuxt 3 SSR, EN / RU / TH, Telegram bot, Umami, Google Search Console</p>
+    <dl class="case-grid">
+      <dt>Problem</dt><dd>Inquiries came from the site, Instagram, Telegram and WhatsApp and were lost between chats; nobody knew which pages or ads produced students, or how fast leads got an answer.</dd>
+      <dt>What I did</dt><dd><ul>
+        <li><b>Lead funnel:</b> every form and chat lands in one CRM; each new lead pings the team in Telegram with WhatsApp / Telegram reply buttons and the page it came from, and contact-form leads get a “continue in Telegram” link that ties their chat to the CRM record.</li>
+        <li><b>Analytics:</b> Umami events on lead and contact clicks; a daily Telegram report (site, Instagram, CRM, channel) and weekly / monthly reports for the team: inquiries, reply time and pipeline value from leads priced by course.</li>
+        <li><b>Growth via SEO:</b> blog in three languages targeting top search queries (course comparisons, certification guides, FAQ schema), then a weekly loop that rewrites up to 5 titles from Search Console data and auto-reverts changes that don't help.</li>
+        <li><b>Conversion fixes:</b> one sticky booking button per page, chat menu in every language, group vs individual prices made explicit and individual-price requests flagged for a personal reply.</li>
+        <li><b>Operations:</b> bookings on one state machine (waitlist promotion, package restore, cancellations), AI-drafted first replies with guards; a white-label build so other schools can run the same site.</li>
+      </ul></dd>
+      <dt>Result</dt><dd><b>80+ clients</b> in the CRM; <b>~1,500 Google impressions and ~30 clicks a week</b> and growing; every lead traceable from first touch to booking. Current focus, set from the data: no lead left in “new” (reply time), since that is where the funnel leaks.</dd>
+    </dl>
   </article>
-  <article class="job">
-    <div class="job-head"><h3><a href="https://auction.jongapp.com">Auction Thailand</a> <span>· auction aggregator</span></h3><span class="dates">auction.jongapp.com</span></div>
-    <p class="where">Python FastAPI, Vue 3, Telegram bot, LLM</p>
-    <ul><li>LLM layer with multi-provider fallback scores lots and turns free-text requests into filters grounded in real catalogue values.</li></ul>
+
+  <article class="job case">
+    <div class="job-head"><h3><a href="https://jongapp.com">Jong</a> <span>· English exam prep coach</span></h3><span class="dates">jongapp.com</span></div>
+    <p class="where">PTE / IELTS / CELPIP prep · Nuxt 4, Nitro, SQLite / Drizzle, LLM scoring, Stripe, Docker</p>
+    <dl class="case-grid">
+      <dt>Problem</dt><dd>Test-prep apps sell big question banks and subscriptions but don't tell learners where they stand or what to do today; score “predictions” are often a single optimistic number.</dd>
+      <dt>Product decisions</dt><dd><ul>
+        <li><b>Activation first:</b> the first answer is one tap away (no microphone or sign-up needed), followed by a diagnostic and a daily plan back from the exam date.</li>
+        <li><b>Honest scoring as a feature:</b> scores always come as a range with confidence; pronunciation without a per-phoneme provider is labelled preliminary.</li>
+        <li><b>Pricing:</b> free Starter tier, one-time passes instead of subscriptions, the shortest pass that covers the learner's exam date is recommended; the 7-day pass was pulled from sale so the most expensive price per day doesn't land on the person who has no choice; a $5 diagnostic report credited towards a pass bought within a week (tripwire).</li>
+        <li><b>Measured:</b> a weekly scorecard (signups, activation, active learners, paywall views, checkouts, revenue) and dated product decisions with hypotheses and a check date.</li>
+      </ul></dd>
+      <dt>Result</dt><dd><b>94% activation</b> (30 of 32 sign-ups activated); first paying user. Goal for February 2027: 10 paying learners, driven by search and community distribution.</dd>
+    </dl>
   </article>
-  <article class="job">
-    <div class="job-head"><h3><a href="https://freedivingphuket.com">ORO Freediving</a> <span>· school site & CRM</span></h3><span class="dates">freedivingphuket.com</span></div>
-    <p class="where">Nuxt 3 SSR, i18n, Telegram bot</p>
-    <ul><li>Multilingual SSR site, lead bot and own CRM, with a white-label version for other schools.</li></ul>
+
+  <article class="job case">
+    <div class="job-head"><h3><a href="https://auction.jongapp.com">Auction Thailand</a> <span>· auction aggregator & alerts</span></h3><span class="dates">auction.jongapp.com</span></div>
+    <p class="where">Python FastAPI, Vue 3, Telegram bot, LLM with multi-provider fallback</p>
+    <dl class="case-grid">
+      <dt>Problem</dt><dd>Thai property and car auctions are spread over many sites in Thai; buyers can't watch them all.</dd>
+      <dt>What I did</dt><dd>Aggregated the sources; users describe what they want in plain words and an LLM turns it into filters grounded in real catalogue values (a deterministic parser first, model guesses snapped to real data), then scores new lots and sends matches to Telegram.</dd>
+      <dt>Result</dt><dd><b>58 users, 24 active search profiles, 5,000–7,000 matches delivered a week.</b> Next: first paying users (goal: 3 by February 2027).</dd>
+    </dl>
   </article>
 </section>
 
