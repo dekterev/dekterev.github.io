@@ -115,7 +115,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <ul class="contact">
       <li><a href="mailto:avdekterev@gmail.com">avdekterev@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/dekterev">linkedin.com/in/dekterev</a></li>
-      <li>Remote (UTC+7) · full-time or contract</li>
+      <li>Remote (UTC+7) now · relocating to New Zealand in 2027 · full-time or contract</li>
       <li class="print-only">Location: Phuket, Thailand</li>
     </ul>
     <div class="controls">
@@ -142,14 +142,12 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <ul>
       <li>Launched <b>6+ services end to end</b>, reader-facing features and internal tools for editors and other teams: research, technical design, task breakdown for the team, build and launch.</li>
       <li>Re-architected shared dependencies on the Module Federation platform so the host loads common libraries once instead of every widget bundling its own: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b> on pages read by 10M+ users a month; turned the analysis into a checklist other teams use.</li>
-      <li>Ran a Core Web Vitals investigation on article pages and shipped the fixes: removed duplicated dependencies (<b>−1 MB of JavaScript</b>), cut render-blocking CSS by <b>29%</b>, got responsive images working (phones now get 720 px images instead of 1460 px) and found the change behind the spring drop; layout shift (CLS) fell from <b>0.12 to 0.05</b> in pre-release lab tests.</li>
+      <li>Ran a Core Web Vitals investigation on article pages and shipped the fixes: removed duplicated dependencies (<b>−1 MB of JavaScript</b>), cut render-blocking CSS by <b>29%</b>, got responsive images working (phones now get 720 px images instead of 1460 px) and traced the spring Core Web Vitals regression to its cause; layout shift (CLS) fell from <b>0.12 to 0.05</b> in pre-release lab tests.</li>
       <li>Broke down the frontend work for the 2026 home page redesign into tasks for <b>8 engineers across 5 teams</b>, then built the layout template other teams plug widgets into, the top-stories block with SEO markup and the feed with lazy loading and infinite scroll.</li>
       <li class="full">Delivered short posts end to end — create, edit and view flows, deep links, comments, analytics — and brought them to the home page as a carousel on a backend-driven feed.</li>
       <li>Built dev tooling for the frontend team: a release dashboard (package versions, MR and Jira links, preprod / prod / e2e status) used by <b>all 15 frontend engineers</b>, a browser extension with cookie switches for testing, and Claude Code skills for release prep and stage deploys; before QA handoff I run my own pre-QA skill that diffs production-like SSR output against production.</li>
       <li>Built a Node.js service that consumes content events from RabbitMQ and purges matching Varnish cache entries.</li>
-      <li class="full">Caught release blockers the pipeline missed: a published package without the fix while tests and build passed, and e2e tests that checked the old widget version instead of the released one.</li>
       <li class="full">Built the mobile tab bar with the comment input on article pages, solving iOS Safari issues (ad banner over the input, address bar), and kept the shared post packages at a 99% unit-test coverage gate (336+ Vitest tests).</li>
-      <li class="full">Moved ~15 shared packages into standalone repositories during the platform migration and extracted the WYSIWYG content editor into its own package.</li>
     </ul>
   </article>
   <article class="job">
@@ -181,7 +179,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section class="projects">
   <h2>Side Products: Product, Growth and Engineering</h2>
-  <p class="note">Built and run alongside my main job: product decisions, analytics, growth and the code. All three share one kit I built (SEO loop, notifications, deploy and backup CI). Figures as of December 2026.</p>
+  <p class="note">Built and run alongside my main job: product decisions, analytics, growth and the code. All three share one kit I built (SEO loop, notifications, deploy and backup CI).</p>
 
   <article class="job case">
     <div class="job-head"><h3><a href="https://freedivingphuket.com" target="_blank" rel="noopener">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates"><a class="ext" href="https://freedivingphuket.com" target="_blank" rel="noopener">freedivingphuket.com</a></span></div>
@@ -192,8 +190,6 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
         <li><b>Lead funnel:</b> every form and chat lands in one CRM; each new lead pings the team in Telegram with WhatsApp / Telegram reply buttons and the page it came from, and contact-form leads get a “continue in Telegram” link that ties their chat to the CRM record.</li>
         <li><b>Analytics:</b> Umami events on lead and contact clicks; a daily Telegram report (site, Instagram, CRM, channel) and weekly / monthly reports for the team: inquiries, reply time and pipeline value from leads priced by course.</li>
         <li><b>Growth via SEO:</b> blog in three languages targeting top search queries (course comparisons, certification guides, FAQ schema), then a weekly loop that rewrites up to 5 titles from Search Console data and auto-reverts changes that don't help.</li>
-        <li><b>Conversion fixes:</b> one sticky booking button per page, chat menu in every language, group vs individual prices made explicit and individual-price requests flagged for a personal reply.</li>
-        <li><b>Operations:</b> bookings on one state machine (waitlist promotion, package restore, cancellations), AI-drafted first replies with guards; a white-label build so other schools can run the same site.</li>
       </ul></dd>
       <dt>Result</dt><dd>Runs the school's <b>whole sales funnel</b>: inquiries from <b>4 channels</b> in one CRM, each traceable from first touch to booking; daily, weekly and monthly reports on inquiries, reply time and pipeline value.</dd>
     </dl>
@@ -207,7 +203,6 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
       <dt class="full">Product decisions</dt><dd class="full"><ul>
         <li><b>Activation first:</b> the first answer is one tap away (no microphone or sign-up needed), followed by a diagnostic and a daily plan back from the exam date.</li>
         <li><b>Honest scoring as a feature:</b> scores always come as a range with confidence; pronunciation without a per-phoneme provider is labelled preliminary.</li>
-        <li><b>Pricing:</b> a free tier and one-time passes instead of subscriptions; the app recommends the shortest pass that covers the exam date, and a $5 diagnostic report counts towards a pass.</li>
         <li><b>Measured:</b> a weekly scorecard (signups, activation, active learners, paywall views, checkouts, revenue) and dated product decisions with hypotheses and a check date.</li>
       </ul></dd>
       <dt>Result</dt><dd>Launched solo, end to end: LLM scoring for speaking and writing with model evals, <b>Stripe payments</b>, a weekly scorecard with cohort and channel analytics and a dated decision log.</dd>
@@ -229,7 +224,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <h2>Skills</h2>
   <dl class="skills">
     <dt>Frontend</dt><dd>TypeScript, JavaScript, Vue 3 (Composition API, Pinia), Nuxt, React, SSR, HTML / CSS (SCSS), Vite, Webpack</dd>
-    <dt>Architecture & performance</dt><dd>Micro-frontends (Module Federation), design systems, monorepos (pnpm, Turborepo), bundle optimisation, Core Web Vitals, caching / CDN (Varnish)</dd>
+    <dt>Architecture & performance</dt><dd>Micro-frontends (Module Federation), monorepos (pnpm, Turborepo), bundle optimisation, Core Web Vitals, caching / CDN (Varnish)</dd>
     <dt>Backend & data</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle)</dd>
     <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, code review, Docker, GitLab CI/CD, GitHub Actions</dd>
     <dt>AI-assisted development</dt><dd>Claude Code (agent skills, MCP servers), LLM integrations with fallbacks and evals</dd>
