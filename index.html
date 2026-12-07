@@ -129,7 +129,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Senior frontend engineer with seven years building high-traffic products, most recently for <b>10M+ monthly users</b>. I take services from idea to production — research, technical design, task breakdown for the team, launch — on a Vue 3 / Nuxt micro-frontend platform (SSR, Module Federation) and care about performance: production widget bundles cut by <b>up to 90%</b> (897 KB → 88 KB). I work AI-first and build internal dev tooling: one-button releases on Claude Code agent skills, a release dashboard used by <b>all 15 frontend engineers</b>, a Chrome extension that helps find bugs. Full-stack when needed: Node.js services, REST / GraphQL, SQL. Previously led a frontend team of five on a live video product with <b>up to 100,000 concurrent viewers</b>.</p>
+  <p class="summary">Senior frontend engineer with 7 years in commercial development, the last 3.5 on a sports media platform with <b>10M+ monthly users</b>. I take services from idea to production — research, technical design, task breakdown for the team, launch — on a Vue 3 / Nuxt micro-frontend platform (SSR, Module Federation), and cut the JavaScript our widgets ship by <b>up to 90%</b> (897 KB → 88 KB). I also build the team's AI-assisted dev tooling: Claude Code skills for release prep, pre-QA checks and stage deploys, and a release dashboard used by <b>all 15 frontend engineers</b>. Full-stack when needed: Node.js services, REST / GraphQL, SQL. Previously led a frontend team of five on a live video product with <b>up to 100,000 concurrent viewers</b>.</p>
 </section>
 
 <section>
@@ -138,15 +138,14 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <div class="job-head"><h3>Frontend Engineer <span>· <a href="https://www.sports.ru" target="_blank" rel="noopener">Sports.ru</a></span></h3><span class="dates">May 2023 – Dec 2026</span></div>
     <p class="where">Remote · sports media platform, 10M+ monthly users · Vue 3, Nuxt, TypeScript</p>
     <ul>
-      <li>Took <b>6+ services from research to launch</b>, both reader-facing features and internal tools for editors and other teams: research, technical design, task breakdown, build and launch, alone or with other developers.</li>
-      <li>Re-architected how widgets share dependencies on the Module Federation platform: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b> — less JavaScript on pages read by 10M+ users a month.</li>
-      <li>Planned the 2026 home page redesign for the frontend team: broke it into blocks and tasks, then built the layout template other teams plug widgets into, the top-stories block with SEO markup and the feed with lazy loading and infinite scroll.</li>
+      <li>Launched <b>6+ services end to end</b>, reader-facing features and internal tools for editors and other teams: research, technical design, task breakdown for the team, build and launch.</li>
+      <li>Re-architected shared dependencies on the Module Federation platform so the host loads common libraries once instead of every widget bundling its own: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b> on pages read by 10M+ users a month; turned the analysis into a checklist other teams use.</li>
+      <li>Broke down the frontend work for the 2026 home page redesign into blocks and tasks for the team, then built the layout template other teams plug widgets into, the top-stories block with SEO markup and the feed with lazy loading and infinite scroll.</li>
       <li>Delivered short posts end to end — create, edit and view flows, deep links, comments, analytics — and brought them to the home page as a carousel on a backend-driven feed.</li>
-      <li>Built internal dev tooling the frontend team uses every day: one-button releases and stage deploys on Claude Code agent skills, a release dashboard used by <b>all 15 frontend engineers</b>, and a Chrome extension for development that helps find bugs.</li>
+      <li>Built the AI-assisted dev tooling the frontend team uses every day: Claude Code skills that prepare releases, run pre-QA checks and deploy to stage; a release dashboard (package versions, MR and Jira links, preprod / prod / e2e status) used by <b>all 15 frontend engineers</b>; a browser extension with cookie switches for testing.</li>
       <li>Built a Node.js service that consumes content events from RabbitMQ and purges matching Varnish cache entries.</li>
       <li class="full">Caught release blockers the pipeline missed: a published package without the fix while tests and build passed, and e2e tests that checked the old widget version instead of the released one.</li>
-      <li class="full">Kept the shared post packages at a 99% unit-test coverage gate (336+ Vitest tests) and fixed iOS Safari layout bugs on mobile article pages.</li>
-      <li class="full">Ran technical research before big features, including widget bundle size and Core Web Vitals (LCP / CLS) on articles.</li>
+      <li class="full">Built the mobile tab bar with the comment input on article pages, solving iOS Safari issues (ad banner over the input, address bar), and kept the shared post packages at a 99% unit-test coverage gate (336+ Vitest tests).</li>
       <li class="full">Moved ~15 shared packages into standalone repositories during the platform migration and extracted the WYSIWYG content editor into its own package.</li>
     </ul>
   </article>
@@ -155,15 +154,17 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <p class="where">Live sports streaming platform · React, TypeScript</p>
     <ul>
       <li>Led a frontend team of five: planning, code review, onboarding, coordination with product and backend.</li>
-      <li>Built the viewer web app serving <b>up to 100,000 concurrent viewers</b> per match; cut video load time ~30%.</li>
+      <li>Led development of the viewer web app serving <b>up to 100,000 concurrent viewers</b> per match; cut video load time ~30% by reworking buffering.</li>
       <li class="full">Developed the frontend of the OpenID-based sign-in and authentication services.</li>
+      <li class="full">After a leaked access key wiped the company's AWS infrastructure, restored the frontend infrastructure and code within days as part of the full rebuild.</li>
     </ul>
   </article>
   <article class="job">
     <div class="job-head"><h3>Senior Web Interface Developer <span>· InstatSport</span></h3><span class="dates">Aug 2021 – Oct 2022</span></div>
     <p class="where">Sports statistics platform for 1,900+ professional clubs (acquired by Hudl) · React, TypeScript</p>
     <ul>
-      <li>Built features for the data-intensive, real-time match and player statistics interface; promoted to senior in February 2022.</li>
+      <li>Built features and statistics pages for the data-intensive, real-time match and player statistics product used by professional clubs; fixed bugs and reviewed code.</li>
+      <li>Promoted to senior in February 2022, six months after joining.</li>
     </ul>
   </article>
   <article class="job">
@@ -191,7 +192,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
         <li><b>Conversion fixes:</b> one sticky booking button per page, chat menu in every language, group vs individual prices made explicit and individual-price requests flagged for a personal reply.</li>
         <li><b>Operations:</b> bookings on one state machine (waitlist promotion, package restore, cancellations), AI-drafted first replies with guards; a white-label build so other schools can run the same site.</li>
       </ul></dd>
-      <dt>Result</dt><dd>Runs the school's <b>whole sales funnel</b>: inquiries from <b>4 channels</b> in one CRM, each traceable from first touch to booking; daily, weekly and monthly reports the school is managed by; a white-label build ready for other schools.</dd>
+      <dt>Result</dt><dd>Runs the school's <b>whole sales funnel</b>: inquiries from <b>4 channels</b> in one CRM, each traceable from first touch to booking; daily, weekly and monthly reports on inquiries, reply time and pipeline value; a white-label build ready for other schools.</dd>
     </dl>
   </article>
 
@@ -216,7 +217,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <dl class="case-grid">
       <dt>Problem</dt><dd>Thai property and car auctions are spread over many sites in Thai; buyers can't watch them all.</dd>
       <dt class="full">What I did</dt><dd class="full">Aggregated the sources; users describe what they want in plain words and an LLM turns it into filters grounded in real catalogue values (a deterministic parser first, model guesses snapped to real data), then scores new lots and sends matches to Telegram.</dd>
-      <dt>Result</dt><dd>Live since July 2026 with no downtime: <b>270,000+ lots</b> collected from 4 auctions, <b>5,000–7,000 personalised matches</b> delivered a week through Telegram and LINE.</dd>
+      <dt>Result</dt><dd>Live since July 2026: <b>270,000+ lots</b> collected from 4 auctions, <b>5,000–7,000 personalised matches</b> delivered a week through Telegram and LINE.</dd>
     </dl>
   </article>
 </section>
@@ -227,7 +228,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <dt>Frontend</dt><dd>TypeScript, JavaScript, Vue 3 (Composition API, Pinia), Nuxt, React, SSR, HTML / CSS (SCSS), Vite, Webpack</dd>
     <dt>Architecture & performance</dt><dd>Micro-frontends (Module Federation), design systems, monorepos (pnpm, Turborepo), bundle optimisation, caching / CDN (Varnish)</dd>
     <dt>Backend & data</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle)</dd>
-    <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, code review, Docker, GitLab CI/CD, GitHub Actions, A/B testing</dd>
+    <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, code review, Docker, GitLab CI/CD, GitHub Actions</dd>
     <dt>AI-assisted development</dt><dd>Claude Code (agent skills, MCP servers), LLM integrations with fallbacks and evals</dd>
     <dt>Languages</dt><dd>English (professional working), Russian (native)</dd>
   </dl>
