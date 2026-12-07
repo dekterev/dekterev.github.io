@@ -10,6 +10,13 @@
 <link rel="alternate" hreflang="ru" href="https://dekterev.github.io/ru/">
 <link rel="alternate" hreflang="en" href="https://dekterev.github.io/">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://dekterev.github.io/">
+<meta property="og:image" content="https://dekterev.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dekterev.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Andrei Dekterev", "jobTitle": "Frontend / Product Engineer", "url": "https://dekterev.github.io/", "email": "mailto:avdekterev@gmail.com", "sameAs": ["https://www.linkedin.com/in/dekterev"], "knowsAbout": ["Vue 3", "Nuxt", "React", "TypeScript", "Node.js", "Micro-frontends"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a2b4c'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'>AD</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,12 +65,12 @@ a.ext::after{content:" ↗";font-size:.85em}
 .case-grid{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin:8px 0 0}
 .case-grid dt{font-family:"Source Serif 4",Georgia,serif;font-variant:small-caps;letter-spacing:.04em;color:var(--navy);font-weight:600}
 .case-grid dd{margin:0}
-@media (max-width:700px){.case-grid{grid-template-columns:1fr;gap:2px}.case-grid dd{margin-bottom:8px}}
+@media screen and (max-width:700px){.case-grid{grid-template-columns:1fr;gap:2px}.case-grid dd{margin-bottom:8px}}
 .skills{display:grid;grid-template-columns:180px 1fr;gap:6px 18px;margin:0}
 .skills dt{font-weight:600}
 .skills dd{margin:0}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
-@media (max-width:700px){
+@media screen and (max-width:700px){
   .sheet{margin:0;padding:32px 16px 28px;box-shadow:none}
   header{grid-template-columns:1fr;gap:14px}
   .contact{text-align:left}
@@ -74,7 +81,24 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   .skills{grid-template-columns:1fr;gap:0}
   .skills dd{margin-bottom:8px}
 }
-@media print{body{background:#fff}.sheet{margin:0;box-shadow:none;padding:0}.controls,footer{display:none}}
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:13mm 14mm}
+  :root{--ink:#1d1d1f;--muted:#5c5f66;--rule:#d9d6cf;--navy:#1a2b4c;--link:#1a2b4c}
+  body{background:#fff;font-size:9.6pt;line-height:1.38}
+  .sheet{margin:0;box-shadow:none;padding:0;max-width:none}
+  .controls,footer,.case .full,.note{display:none}
+  .print-only{display:list-item}
+  header{padding-bottom:10px;gap:16px} h1{font-size:22pt} .title{font-size:10.5pt;margin-top:4px}
+  .contact{font-size:9pt;line-height:1.5}
+  h2{margin:13px 0 6px;font-size:11.5pt}
+  .job{margin:0 0 8px} .case{margin-bottom:8px} .job h3{font-size:10.5pt}
+  .where{margin:0 0 3px;font-size:9pt} li{margin:1px 0} .summary{font-size:inherit}
+  .case-grid{grid-template-columns:78px 1fr;gap:1px 10px;margin-top:3px}
+  .skills{grid-template-columns:150px 1fr;gap:2px 14px}
+  a{border-bottom:0} a.ext::after{content:none}
+  .job,.case-grid dd,li{break-inside:avoid}
+}
 </style>
 <script defer src="https://umami-hsn7s2pupzzctt4cp509ay5f.17490000.xyz/script.js" data-website-id="b637da7b-bdb2-4cd0-9b57-7ee30dce99b0" data-domains="dekterev.github.io"></script>
 </head>
@@ -89,8 +113,8 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <ul class="contact">
       <li><a href="mailto:avdekterev@gmail.com">avdekterev@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/dekterev">linkedin.com/in/dekterev</a></li>
-      <li><a href="https://github.com/dekterev">github.com/dekterev</a></li>
-      <li>Remote · full-time or contract</li>
+      <li>Remote (UTC+7) · full-time or contract</li>
+      <li class="print-only">Location: Phuket, Thailand</li>
     </ul>
     <div class="controls">
       <div class="toggle" role="group" aria-label="Page version">
@@ -105,7 +129,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Frontend engineer with seven years building high-traffic products for <b>10M+ monthly users</b>. I ship features end to end on a micro-frontend platform and cut production widget bundles by <b>up to 90%</b>. I build the AI-agent tooling my team uses for releases and deployments, and run three products of my own in production. Previously led a frontend team of five on a live video product serving <b>up to 100,000 concurrent viewers</b>.</p>
+  <p class="summary">Frontend engineer with seven years building high-traffic products for <b>10M+ monthly users</b>. I ship features end to end on a micro-frontend platform and cut production widget bundles by <b>up to 90%</b>. I stood in for the team lead and built the AI-agent tooling all 15 frontend engineers use for releases. Outside work I build and run three small products of my own. Previously led a frontend team of five on a live video product serving <b>up to 100,000 concurrent viewers</b>.</p>
 </section>
 
 <section>
@@ -114,12 +138,12 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     <div class="job-head"><h3>Frontend Engineer <span>· <a href="https://www.sports.ru" target="_blank" rel="noopener">Sports.ru</a></span></h3><span class="dates">May 2023 – Dec 2026</span></div>
     <p class="where">Remote · sports media platform, 10M+ monthly users · Vue 3, Nuxt, TypeScript</p>
     <ul>
-      <li>Re-architected dependency management across the Module Federation widget platform: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b>. Defined the widget ↔ host dependency contract.</li>
+      <li>Re-architected how widgets share dependencies on the Module Federation platform, cutting production bundles: posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b> — less JavaScript on pages read by 10M+ users a month.</li>
+      <li>Stood in for the team lead and owned the release process: built Claude Code skills for releases, stage deploys and pre-QA checks, and a release dashboard used by <b>all 15 frontend engineers</b>.</li>
       <li class="full">Delivered short posts end to end: create, edit and view flows, deep links, comments and analytics; brought them to the home page as a carousel on a backend-driven feed.</li>
-      <li>Built the recommendation widget and rolled out a new recommender to the full audience through an A/B split.</li>
+      <li>Built the recommendation widget and rolled out a new recommender to the full audience after an A/B test.</li>
       <li class="full">Built the 2026 home page redesign: a layout template other teams plug widgets into, a top-stories block with SEO markup, and a feed with lazy loading and infinite scroll.</li>
       <li class="full">Built a Node.js service that consumes content events from RabbitMQ and purges matching Varnish cache entries.</li>
-      <li>Built the team's AI-agent tooling (Claude Code skills for releases, stage deploys and pre-QA checks) and a release dashboard used by all 15 frontend engineers; stood in for the team lead.</li>
     </ul>
   </article>
   <article class="job">
@@ -148,8 +172,8 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 </section>
 
 <section class="projects">
-  <h2>Own Products: Product, Growth and Engineering</h2>
-  <p class="note">I run these end to end: product decisions, analytics, growth and the code. Numbers are live figures from early December 2026.</p>
+  <h2>Side Products: Product, Growth and Engineering</h2>
+  <p class="note">Built and run alongside my main job: product decisions, analytics, growth and the code. Figures as of December 2026.</p>
 
   <article class="job case">
     <div class="job-head"><h3><a href="https://freedivingphuket.com" target="_blank" rel="noopener">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates"><a class="ext" href="https://freedivingphuket.com" target="_blank" rel="noopener">freedivingphuket.com</a></span></div>
@@ -163,7 +187,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
         <li><b>Conversion fixes:</b> one sticky booking button per page, chat menu in every language, group vs individual prices made explicit and individual-price requests flagged for a personal reply.</li>
         <li><b>Operations:</b> bookings on one state machine (waitlist promotion, package restore, cancellations), AI-drafted first replies with guards; a white-label build so other schools can run the same site.</li>
       </ul></dd>
-      <dt>Result</dt><dd><b>80+ clients</b> in the CRM; <b>~1,500 Google impressions and ~30 clicks a week</b> and growing; every lead traceable from first touch to booking. Current focus, set from the data: no lead left in “new” (reply time), since that is where the funnel leaks.</dd>
+      <dt>Result</dt><dd><b>80+ clients</b> in the CRM; every lead traceable from first touch to booking; organic search traffic growing from the SEO loop.</dd>
     </dl>
   </article>
 
@@ -175,10 +199,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
       <dt class="full">Product decisions</dt><dd class="full"><ul>
         <li><b>Activation first:</b> the first answer is one tap away (no microphone or sign-up needed), followed by a diagnostic and a daily plan back from the exam date.</li>
         <li><b>Honest scoring as a feature:</b> scores always come as a range with confidence; pronunciation without a per-phoneme provider is labelled preliminary.</li>
-        <li><b>Pricing:</b> free Starter tier, one-time passes instead of subscriptions, the shortest pass that covers the learner's exam date is recommended; the 7-day pass was pulled from sale so the most expensive price per day doesn't land on the person who has no choice; a $5 diagnostic report credited towards a pass bought within a week (tripwire).</li>
+        <li><b>Pricing:</b> a free tier and one-time passes instead of subscriptions; the app recommends the shortest pass that covers the exam date, and a $5 diagnostic report counts towards a pass.</li>
         <li><b>Measured:</b> a weekly scorecard (signups, activation, active learners, paywall views, checkouts, revenue) and dated product decisions with hypotheses and a check date.</li>
       </ul></dd>
-      <dt>Result</dt><dd><b>94% activation</b> (30 of 32 sign-ups activated); first paying user. Goal for February 2027: 10 paying learners, driven by search and community distribution.</dd>
+      <dt>Result</dt><dd><b>94% of sign-ups activate</b> (answer their first task); first revenue in December 2026. Next: 10 paying learners by February 2027 through search and communities.</dd>
     </dl>
   </article>
 
@@ -196,7 +220,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 <section>
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Languages & frameworks</dt><dd>TypeScript, JavaScript, Vue 3 / Nuxt, React, Next.js, Node.js, Python (FastAPI)</dd>
+    <dt>Languages & frameworks</dt><dd>TypeScript, JavaScript, Vue 3 / Nuxt, React, Node.js, Python (FastAPI)</dd>
     <dt>Architecture</dt><dd>Micro-frontends (Module Federation), design systems, monorepos (pnpm, Turborepo), SSR, caching / CDN</dd>
     <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, Vite, Docker, GitLab CI/CD, GitHub Actions, A/B testing</dd>
     <dt>AI-assisted development</dt><dd>Claude Code agent skills, MCP servers, LLM integrations with fallbacks and evals</dd>
