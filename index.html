@@ -40,16 +40,15 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:2.4rem;l
 .controls{display:flex;gap:8px;align-items:stretch}
 .lang{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--navy);color:var(--navy);font-size:.9rem;font-weight:600;text-decoration:none}
 .lang:hover{background:var(--navy);color:var(--paper)}
-.toggle{display:inline-flex;border:1px solid var(--navy)}
-.toggle button{font:inherit;font-size:.9rem;font-weight:600;letter-spacing:.02em;padding:7px 12px;border:0;background:transparent;color:var(--navy);cursor:pointer}
-.toggle button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .job:not(.open) .full{display:none}
-.more{font:inherit;font-size:.88rem;font-weight:600;color:var(--link);background:none;border:0;padding:4px 0;margin-top:4px;cursor:pointer}
+.more{font:inherit;font-size:.88rem;font-weight:600;color:var(--link);background:none;border:0;padding:10px 0;margin-top:0;cursor:pointer}
 .more:hover{text-decoration:underline}
 .download{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--navy);color:var(--navy);font-weight:600;font-size:.9rem;letter-spacing:.02em}
-.download:hover{background:var(--navy);color:var(--paper)}
+.download{background:var(--navy);color:var(--paper)}
+.download:hover{opacity:.9}
 h2{font-family:"Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;font-weight:600;color:var(--navy);margin:30px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
 .summary{margin:0;font-size:1.02rem}
+.summary-list{margin:8px 0 0}
 .job{margin:0 0 18px}
 .job-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .job h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;font-weight:600;margin:0}
@@ -64,7 +63,7 @@ b{font-weight:600}
 a.ext::after{content:" ↗";font-size:.85em}
 .note{margin:-4px 0 16px;color:var(--muted);font-size:.95rem}
 .case{margin-bottom:26px}
-.case-grid{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin:8px 0 0}
+.case-grid{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:8px 0 0}
 .case-grid dt{font-family:"Source Serif 4",Georgia,serif;text-transform:uppercase;font-size:.8rem;letter-spacing:.03em;color:var(--navy);font-weight:600}
 .case-grid dd{margin:0}
 @media screen and (max-width:700px){.case-grid{grid-template-columns:1fr;gap:2px}.case-grid dd{margin-bottom:8px}}
@@ -91,8 +90,6 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 .bar-role{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-act{margin-left:auto;display:flex;gap:8px;flex:none}
 .bar .lang,.bar .download{padding:5px 12px}
-.bar .download{background:var(--navy);color:var(--paper)}
-.bar .download:hover{opacity:.9}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 @media screen and (max-width:700px){.bar-in{padding:8px 16px}.bar-role{display:none}}
 @media print{
@@ -121,7 +118,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 <header>
   <div>
     <h1>Andrei Dekterev</h1>
-    <p class="title">Senior Frontend Engineer · Vue 3 / Nuxt · React · TypeScript · Node.js</p>
+    <p class="title">Senior Frontend Engineer · Vue 3 / Nuxt · React · TypeScript</p>
   </div>
   <div class="side">
     <ul class="contact">
@@ -131,10 +128,6 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
       <li class="print-only">Location: Phuket, Thailand</li>
     </ul>
     <div class="controls">
-      <div class="toggle" role="group" aria-label="Page version">
-        <button type="button" data-v="short" data-umami-event="version-short" aria-pressed="false">Short</button>
-        <button type="button" data-v="full" data-umami-event="version-full" aria-pressed="true">Full</button>
-      </div>
       <a class="lang" href="ru/" lang="ru" hreflang="ru" data-umami-event="lang-ru">RU</a>
       <a class="download" href="Andrei_Dekterev_CV.pdf" download data-umami-event="cv-download">Download CV (PDF)</a>
     </div>
@@ -143,7 +136,13 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Senior frontend engineer with 7 years in commercial development, the last 3.5 on a sports media platform with <b>10M+ monthly users</b>. Takes services from idea to production — research, technical design, task breakdown for the team, launch — on a Vue 3 / Nuxt micro-frontend platform (SSR, Module Federation), cut the JavaScript the platform’s widgets ship by <b>up to 90%</b> (897 KB → 88 KB). Also builds dev tooling for the team: a release dashboard used by <b>all 15 frontend engineers</b> and Claude Code skills for release prep and stage deploys. Full-stack when needed: Node.js services, REST / GraphQL, SQL. Previously led a frontend team of five on a live video product with <b>up to 100,000 concurrent viewers</b>.</p>
+  <p class="summary"><b>Senior frontend engineer, 7 years</b> in commercial development: Vue 3 / Nuxt, React, TypeScript; full-stack when needed (Node.js, REST / GraphQL, SQL). The last 3.5 years on a sports media platform with <b>10M+ monthly users</b>.</p>
+  <ul class="summary-list">
+    <li>Takes services from idea to production — research, technical design, task breakdown for the team, launch — on a Vue 3 / Nuxt micro-frontend platform (SSR, Module Federation).</li>
+    <li>Cut the JavaScript the platform’s widgets ship by <b>up to 90%</b> (897 KB → 88 KB).</li>
+    <li>Builds dev tooling for the team: a release dashboard used by <b>all 15 frontend engineers</b> and Claude Code skills for release prep and stage deploys.</li>
+    <li>Previously led a frontend team of five on a live video product with <b>up to 100,000 concurrent viewers</b>.</li>
+  </ul>
 </section>
 
 <section>
@@ -190,7 +189,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 </section>
 
 <section class="projects">
-  <h2>Side Projects: Product, Growth and Engineering</h2>
+  <h2>Side Projects</h2>
   <p class="note">Built and run alongside the main job: product decisions, analytics, growth and the code. All three share one shared kit (SEO loop, notifications, deploy and backup CI).</p>
 
   <article class="job case">
@@ -253,7 +252,6 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 </main>
 <script>
 (function(){
-  var KEY='cv-version', btns=document.querySelectorAll('.toggle button');
   var MORE='Show more', LESS='Show less';
   var jobs=document.querySelectorAll('.job');
   jobs.forEach(function(j){
@@ -264,16 +262,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
     b.addEventListener('click',function(){j.classList.toggle('open'); label()});
     j.appendChild(b); j._label=label; label();
   });
-  function set(v){
-    document.body.classList.toggle('short', v==='short');
-    jobs.forEach(function(j){j.classList.toggle('open', v==='full'); if(j._label) j._label()});
-    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.v===v))});
-    try{localStorage.setItem(KEY,v)}catch(e){}
-  }
-  var q=new URLSearchParams(location.search).get('v'), saved=null;
-  try{saved=localStorage.getItem(KEY)}catch(e){}
-  set(q==='short'||q==='full'?q:(saved||'short'));
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+  if(new URLSearchParams(location.search).get('v')==='full') jobs.forEach(function(j){j.classList.add('open'); if(j._label) j._label()});
 })();
 </script>
 <script>
