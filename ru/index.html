@@ -43,7 +43,9 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:2.4rem;l
 .toggle{display:inline-flex;border:1px solid var(--navy)}
 .toggle button{font:inherit;font-size:.9rem;font-weight:600;letter-spacing:.02em;padding:7px 12px;border:0;background:transparent;color:var(--navy);cursor:pointer}
 .toggle button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
-body.short .full{display:none}
+.job:not(.open) .full{display:none}
+.more{font:inherit;font-size:.88rem;font-weight:600;color:var(--link);background:none;border:0;padding:4px 0;margin-top:4px;cursor:pointer}
+.more:hover{text-decoration:underline}
 .download{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--navy);color:var(--navy);font-weight:600;font-size:.9rem;letter-spacing:.02em}
 .download:hover{background:var(--navy);color:var(--paper)}
 h2{font-family:"Source Serif 4",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;font-size:1.15rem;font-weight:600;color:var(--navy);margin:30px 0 12px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
@@ -87,7 +89,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   :root{--ink:#1d1d1f;--muted:#5c5f66;--rule:#d9d6cf;--navy:#1a2b4c;--link:#1a2b4c}
   body{background:#fff;font-size:9.6pt;line-height:1.38}
   .sheet{margin:0;box-shadow:none;padding:0;max-width:none}
-  .controls,footer,.case .full,.note{display:none}
+  .controls,footer,.case .full,.note,.more{display:none}
   .print-only{display:list-item}
   header{padding-bottom:10px;gap:16px} h1{font-size:22pt} .title{font-size:10.5pt;margin-top:4px}
   .contact{font-size:9pt;line-height:1.5}
@@ -135,13 +137,14 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 <section>
   <h2>Опыт</h2>
   <article class="job">
-    <div class="job-head"><h3>Фронтенд-инженер <span>· <a href="https://www.sports.ru" target="_blank" rel="noopener">Sports.ru</a></span></h3><span class="dates">май 2023 — дек 2026</span></div>
+    <div class="job-head"><h3>Senior фронтенд-инженер <span>· <a href="https://www.sports.ru" target="_blank" rel="noopener">Sports.ru</a></span></h3><span class="dates">май 2023 — дек 2026</span></div>
     <p class="where">Удалённо · спортивное медиа, 10M+ пользователей в месяц · Vue 3, Nuxt, TypeScript</p>
     <ul>
       <li>Запустил <b>6+ сервисов от начала до конца</b> — фичи для читателей и внутренние инструменты для редакции и других команд: исследование, техническое решение, декомпозиция на задачи для команды, разработка и запуск.</li>
       <li>Перестроил общие зависимости на платформе Module Federation: общие библиотеки грузит хост один раз, а не каждый виджет в своём бандле. Виджет постов <b>897 KB → 88 KB (−90%)</b>, новостей <b>2.4 MB → 733 KB (−70%)</b> на страницах, которые читают 10M+ человек в месяц; анализ оформил в чек-лист для других команд.</li>
-      <li>Декомпозировал фронтенд редизайна главной 2026 на блоки и задачи для команды, затем сделал шаблон раскладки, в который другие команды встраивают виджеты, блок главных материалов с SEO-разметкой и ленту с ленивой загрузкой и бесконечным скроллом.</li>
-      <li>Сделал короткие посты от начала до конца — создание, редактирование и просмотр, диплинки, комментарии, аналитика — и вывел их на главную каруселью на ленте с бэкенд-управлением.</li>
+      <li>Провёл исследование Core Web Vitals на страницах статей и выкатил исправления: нашёл изменение, из-за которого метрики просели весной, убрал дублирование зависимостей (<b>−1 МБ JavaScript</b>), сократил блокирующий CSS на <b>29%</b> и починил адаптивные картинки (телефоны грузили картинки 1460 px вместо 720 px); сдвиг вёрстки (CLS) упал с <b>0,12 до 0,05</b> на предрелизных замерах.</li>
+      <li>Декомпозировал фронтенд редизайна главной 2026 на задачи для <b>8 разработчиков из 5 команд</b>, затем сделал шаблон раскладки, в который другие команды встраивают виджеты, блок главных материалов с SEO-разметкой и ленту с ленивой загрузкой и бесконечным скроллом.</li>
+      <li class="full">Сделал короткие посты от начала до конца — создание, редактирование и просмотр, диплинки, комментарии, аналитика — и вывел их на главную каруселью на ленте с бэкенд-управлением.</li>
       <li>Сделал AI-инструменты разработки, которыми команда пользуется каждый день: скиллы Claude Code для подготовки релизов, pre-QA-проверок и деплоя на стенды; дашборд релизов (версии пакетов, ссылки на MR и Jira, статусы preprod / prod / e2e), которым пользуются <b>все 15 фронтендеров</b>; браузерное расширение с переключателями кук для тестирования.</li>
       <li>Написал Node.js-сервис: читает события контента из RabbitMQ и сбрасывает нужные записи в кеше Varnish.</li>
       <li class="full">Ловил релизные блокеры, которые пропускал пайплайн: опубликованный пакет без фикса при зелёных тестах и сборке, e2e-тесты, проверявшие старую версию виджета вместо релизной.</li>
@@ -226,7 +229,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <h2>Навыки</h2>
   <dl class="skills">
     <dt>Фронтенд</dt><dd>TypeScript, JavaScript, Vue 3 (Composition API, Pinia), Nuxt, React, SSR, HTML / CSS (SCSS), Vite, Webpack</dd>
-    <dt>Архитектура и производительность</dt><dd>Микрофронтенды (Module Federation), дизайн-системы, монорепозитории (pnpm, Turborepo), оптимизация бандлов, кеширование / CDN (Varnish)</dd>
+    <dt>Архитектура и производительность</dt><dd>Микрофронтенды (Module Federation), дизайн-системы, монорепозитории (pnpm, Turborepo), оптимизация бандлов, Core Web Vitals, кеширование / CDN (Varnish)</dd>
     <dt>Бэкенд и данные</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle)</dd>
     <dt>Качество и доставка</dt><dd>Vitest, Jest, Testing Library, Playwright, код-ревью, Docker, GitLab CI/CD, GitHub Actions</dd>
     <dt>Разработка с AI</dt><dd>Claude Code (скиллы агентов, MCP-серверы), интеграции LLM с фолбэками и эвалами</dd>
@@ -244,14 +247,25 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 <script>
 (function(){
   var KEY='cv-version', btns=document.querySelectorAll('.toggle button');
+  var MORE='Подробнее', LESS='Свернуть';
+  var jobs=document.querySelectorAll('.job');
+  jobs.forEach(function(j){
+    var n=j.querySelectorAll('li.full, dt.full').length; if(!n) return;
+    var b=document.createElement('button'); b.type='button'; b.className='more';
+    b.setAttribute('data-umami-event','block-more');
+    function label(){var o=j.classList.contains('open'); b.textContent=o?LESS:MORE; b.setAttribute('aria-expanded',String(o))}
+    b.addEventListener('click',function(){j.classList.toggle('open'); label()});
+    j.appendChild(b); j._label=label; label();
+  });
   function set(v){
     document.body.classList.toggle('short', v==='short');
+    jobs.forEach(function(j){j.classList.toggle('open', v==='full'); if(j._label) j._label()});
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.v===v))});
     try{localStorage.setItem(KEY,v)}catch(e){}
   }
   var q=new URLSearchParams(location.search).get('v'), saved=null;
   try{saved=localStorage.getItem(KEY)}catch(e){}
-  set(q==='short'||q==='full'?q:(saved||'full'));
+  set(q==='short'||q==='full'?q:(saved||'short'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
 })();
 </script>
