@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting widget JavaScript by 90% on a micro-frontend platform — Andrei Dekterev</title>
+<meta name="description" content="How moving shared libraries to the host on a Vue 3 / Nuxt Module Federation platform took one widget from 897 KB to 88 KB and another from 2.4 MB to 733 KB.">
+<link rel="canonical" href="https://dekterev.github.io/cases/module-federation-bundle/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cutting widget JavaScript by 90% on a micro-frontend platform">
+<meta property="og:description" content="Module Federation shared dependencies: 897 KB → 88 KB, 2.4 MB → 733 KB, and a checklist other teams use.">
+<meta property="og:url" content="https://dekterev.github.io/cases/module-federation-bundle/">
+<meta property="og:image" content="https://dekterev.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cutting widget JavaScript by 90% on a micro-frontend platform","author":{"@type":"Person","name":"Andrei Dekterev","url":"https://dekterev.github.io/"},"datePublished":"2026-12-17"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a2b4c'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'>AD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="https://umami-hsn7s2pupzzctt4cp509ay5f.17490000.xyz/script.js" data-website-id="b637da7b-bdb2-4cd0-9b57-7ee30dce99b0" data-domains="dekterev.github.io"></script>
+</head>
+<body>
+<main class="sheet case-page">
+  <p class="crumbs"><a href="/">Andrei Dekterev</a> / <a href="/cases/">Case studies</a></p>
+
+  <header style="display:block">
+    <h1>Cutting widget JavaScript by 90% on a micro-frontend platform</h1>
+    <p class="lede">On a sports media platform with 10M+ monthly readers, every widget shipped its own copy of the same libraries. I moved the shared ones to the host page, so they load once: the posts widget went from 897 KB to 88 KB.</p>
+  </header>
+
+  <dl class="tldr">
+    <dt>Role</dt><dd>Senior Frontend Engineer · my own investigation and changes; other teams then applied the checklist to their widgets</dd>
+    <dt>When</dt><dd>January 2026</dd>
+    <dt>Stack</dt><dd>Vue 3, Nuxt (SSR), Module Federation, Vite, pnpm monorepo</dd>
+    <dt>Product</dt><dd>Sports.ru: sports media platform, 10M+ monthly users</dd>
+  </dl>
+
+  <div class="metrics">
+    <div class="metric"><b>897 → 88 KB</b><span>posts widget, −90%</span></div>
+    <div class="metric"><b>2.4 MB → 733 KB</b><span>news widget, −70%</span></div>
+    <div class="metric"><b>246 → 186 KB</b><span>recommendations widget, −24%</span></div>
+  </div>
+
+  <section>
+    <h2>Context</h2>
+    <p>The site is a micro-frontend platform. A host application renders the page, and widgets (posts, news, recommendations and others) are built and deployed separately by different teams, then loaded at runtime through Module Federation, with server-side rendering.</p>
+    <p>Each widget is a thin wrapper around a package from a shared monorepo, and those packages depend on common libraries: the UI kit, the state store, the ads library, the media toolkit.</p>
+  </section>
+
+  <section>
+    <h2>Problem</h2>
+    <p>Most of those common libraries were listed as regular <code>dependencies</code> of each package and widget. So the bundler put a full copy into every widget, even though the host already loaded the same libraries. On a page with several widgets, readers downloaded the same code several times. The posts widget alone was 897 KB of minified JavaScript (185 KB gzipped). The news widget was 2.4 MB.</p>
+  </section>
+
+  <section>
+    <h2>Constraints</h2>
+    <ul>
+      <li><b>Independent deploys.</b> Widgets ship on their own schedule. A widget that expects a library from the host breaks at runtime if the host doesn't provide it, or provides an incompatible version.</li>
+      <li><b>SSR.</b> The server build must still bundle what it needs, so the server and client builds need different rules.</li>
+      <li><b>Shared ownership.</b> I could change the widgets I worked on. For the rest, I needed a method other teams could apply without me.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>My part</h2>
+    <ul>
+      <li><b>I</b> mapped the dependency graph (host → widgets → packages), found which libraries were duplicated, moved them and measured the result on the posts, news and recommendations widgets.</li>
+      <li><b>I</b> wrote it up as a checklist for packages, widgets and the host.</li>
+      <li><b>Other teams</b> used the checklist to move their own widgets.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I changed</h2>
+    <figure>
+      <svg viewBox="0 0 700 250" role="img" aria-label="Before: each widget bundles its own UI kit, store and toolkit. After: the host loads them once and widgets ship only their own code." xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">
+        <style>.b{fill:none;stroke:currentColor;stroke-opacity:.45}.d{fill:#c0392b;fill-opacity:.14;stroke:#c0392b;stroke-opacity:.6}.s{fill:#1a6b3c;fill-opacity:.14;stroke:#1a6b3c;stroke-opacity:.6}.t{fill:currentColor}.m{fill:currentColor;fill-opacity:.6}</style>
+        <text class="t" x="10" y="20" font-weight="600">Before</text>
+        <rect class="b" x="10" y="32" width="320" height="40" rx="3"/><text class="t" x="22" y="57">Host: Vue, UI kit, store, ads, toolkit</text>
+        <rect class="b" x="10" y="86" width="100" height="150" rx="3"/><text class="t" x="20" y="106">posts</text>
+        <rect class="d" x="18" y="116" width="84" height="22"/><text class="m" x="24" y="131">UI kit</text>
+        <rect class="d" x="18" y="142" width="84" height="22"/><text class="m" x="24" y="157">store</text>
+        <rect class="d" x="18" y="168" width="84" height="22"/><text class="m" x="24" y="183">toolkit</text>
+        <rect class="b" x="120" y="86" width="100" height="150" rx="3"/><text class="t" x="130" y="106">news</text>
+        <rect class="d" x="128" y="116" width="84" height="22"/><text class="m" x="134" y="131">UI kit</text>
+        <rect class="d" x="128" y="142" width="84" height="22"/><text class="m" x="134" y="157">store</text>
+        <rect class="d" x="128" y="168" width="84" height="22"/><text class="m" x="134" y="183">notifications</text>
+        <rect class="b" x="230" y="86" width="100" height="150" rx="3"/><text class="t" x="240" y="106">recs</text>
+        <rect class="d" x="238" y="116" width="84" height="22"/><text class="m" x="244" y="131">UI kit</text>
+        <rect class="d" x="238" y="142" width="84" height="22"/><text class="m" x="244" y="157">icons</text>
+        <text class="t" x="370" y="20" font-weight="600">After</text>
+        <rect class="s" x="370" y="32" width="320" height="40" rx="3"/><text class="t" x="382" y="57">Host: loads shared libraries once</text>
+        <rect class="b" x="370" y="86" width="100" height="70" rx="3"/><text class="t" x="380" y="106">posts</text><text class="m" x="380" y="126">own code</text>
+        <rect class="b" x="480" y="86" width="100" height="70" rx="3"/><text class="t" x="490" y="106">news</text><text class="m" x="490" y="126">own code</text>
+        <rect class="b" x="590" y="86" width="100" height="70" rx="3"/><text class="t" x="600" y="106">recs</text><text class="m" x="600" y="126">own code</text>
+        <text class="m" x="370" y="190">Red: copies of a library the host already has.</text>
+        <text class="m" x="370" y="210">Widgets declare them as peerDependencies</text>
+        <text class="m" x="370" y="228">and get them from the host at runtime.</text>
+      </svg>
+      <figcaption>Simplified. Real widgets had more duplicated libraries.</figcaption>
+    </figure>
+    <ul>
+      <li>Moved libraries the host already provides from <code>dependencies</code> to <code>peerDependencies</code> in both the package and the widget, and listed them as Module Federation <code>shared</code> modules, so the widget takes the host's copy at runtime.</li>
+      <li>Kept only package-specific code in <code>dependencies</code>.</li>
+      <li>Put two more rules in the checklist: heavy, rarely used libraries (animations, a carousel) become optional peers, and <code>sideEffects</code> hints let tree-shaking drop unused code.</li>
+      <li>Flagged the next lazy-loading candidates: badge animations most users never see, and a carousel library the desktop layout doesn't use.</li>
+      <li>Kept SSR working: shared packages stay bundled in the server build (<code>noExternal</code>) and are deduplicated only on the client.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Two steps, not one</h2>
+    <p>My first pass moved the small shared libraries (UI kit, store, auth, ads, utilities): the posts widget went from 897 KB to 717 KB, only −20%. Most of the rest was the media toolkit, the largest shared library, still bundled in. Moving it as well took the widget to <b>88 KB</b>. The lesson: find the largest duplicate first, not the easiest one.</p>
+  </section>
+
+  <section>
+    <h2>How I measured it</h2>
+    <ul>
+      <li>Vite production build of each widget's client bundle, before and after, same source otherwise. Figures are minified sizes from the build output. Gzipped where recorded: posts 185 KB before, news 487 → 156 KB, recommendations 59 → 44 KB.</li>
+      <li>These are the widget's own bytes. The shared libraries still load, but once per page from the host instead of once per widget, so the saving per page grows with the number of widgets on it.</li>
+      <li>Checked a real tournament page on staging against production with the same widgets, to confirm the page still worked and loaded less.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Result</h2>
+    <ul>
+      <li>Posts widget <b>897 KB → 88 KB (−90%)</b>, news widget <b>2.4 MB → 733 KB (−70%)</b>, recommendations widget <b>246 KB → 186 KB (−24%)</b>, on pages read by 10M+ users a month.</li>
+      <li>A checklist for packages, widgets and the host (what goes in <code>peerDependencies</code>, what the host must install, version matching) that other teams used to move their own widgets.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I'd do differently</h2>
+    <p>Add a CI guard, not just a checklist: a per-widget bundle budget, plus a check that fails the build when a shared library ends up inside a widget bundle. A checklist depends on people remembering it. A guard would also catch regressions when someone adds a new dependency later.</p>
+  </section>
+
+  <div class="cta">
+    <a class="download" href="/" data-umami-event="case-to-cv-module-federation-bundle">Back to CV</a>
+    <a class="lang" href="mailto:avdekterev@gmail.com" data-umami-event="case-email-module-federation-bundle">Email me</a>
+    <a href="/cases/core-web-vitals/">Next case: Core Web Vitals on article pages →</a>
+  </div>
+</main>
+</body>
+</html>

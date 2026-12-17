@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auction Thailand: LLM search that can't invent filters — Andrei Dekterev</title>
+<meta name="description" content="A solo-built aggregator of Thai vehicle auctions: 270,000+ lots, 5,000–7,000 matches a week, natural-language search grounded in real catalogue values, deterministic scoring checked against sale prices.">
+<link rel="canonical" href="https://dekterev.github.io/cases/auction-thailand/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Auction Thailand: LLM search that can't invent filters">
+<meta property="og:description" content="270,000+ lots, 5,000–7,000 matches a week, LLM grounded in real data, scoring calibrated on sale prices.">
+<meta property="og:url" content="https://dekterev.github.io/cases/auction-thailand/">
+<meta property="og:image" content="https://dekterev.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Auction Thailand: LLM search that can't invent filters","author":{"@type":"Person","name":"Andrei Dekterev","url":"https://dekterev.github.io/"},"datePublished":"2026-12-17"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a2b4c'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'>AD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="https://umami-hsn7s2pupzzctt4cp509ay5f.17490000.xyz/script.js" data-website-id="b637da7b-bdb2-4cd0-9b57-7ee30dce99b0" data-domains="dekterev.github.io"></script>
+</head>
+<body>
+<main class="sheet case-page">
+  <p class="crumbs"><a href="/">Andrei Dekterev</a> / <a href="/cases/">Case studies</a></p>
+
+  <header style="display:block">
+    <h1>Auction Thailand: LLM search that can't invent filters</h1>
+    <p class="lede">Thai car and motorbike auctions are spread over several sites, mostly in Thai. I built a product that collects them, matches new lots to what each buyer wants and sends the matches to Telegram and LINE. The LLM helps, but it never decides on its own what is true.</p>
+  </header>
+
+  <dl class="tldr">
+    <dt>Role</dt><dd>Solo: product, backend, frontend, operations</dd>
+    <dt>When</dt><dd>Live since July 2026</dd>
+    <dt>Stack</dt><dd>Python (FastAPI, SQLAlchemy, Alembic, APScheduler), SQLite, Vue 3 + Vite, Telegram and LINE bots, pluggable LLM client, Docker, Coolify</dd>
+    <dt>Live</dt><dd><a class="ext" href="https://auction.jongapp.com" target="_blank" rel="noopener">auction.jongapp.com</a></dd>
+  </dl>
+
+  <div class="metrics">
+    <div class="metric"><b>270,000+</b><span>lots collected from 4 auctions</span></div>
+    <div class="metric"><b>5,000–7,000</b><span>personal matches a week</span></div>
+    <div class="metric"><b>3</b><span>delivery channels: Telegram, LINE, web</span></div>
+  </div>
+
+  <section>
+    <h2>Problem</h2>
+    <p>Dealers, resellers and expats who buy at Thai auctions have to check several sites, each with its own format, grading system and language. Good lots go fast, and the asking price tells you little about what a car will actually sell for.</p>
+  </section>
+
+  <section>
+    <h2>Constraints</h2>
+    <ul>
+      <li><b>Scrapers break.</b> Sources change their markup without notice.</li>
+      <li><b>Free-tier LLMs fail.</b> I run on free tiers, and individual models regularly return 429 or 503 under load.</li>
+      <li><b>LLMs invent things.</b> A model asked to turn "NMAX under 60k" into filters will happily produce a model name no auction uses, and the search then returns nothing.</li>
+      <li><b>One person runs it</b>, next to a full-time job. It has to tell me when something breaks, instead of me checking.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Pipeline</h2>
+    <figure>
+      <svg viewBox="0 0 700 90" role="img" aria-label="Scrapers, upsert lots, match against profiles, AI enrichment, notify via Telegram, LINE and web" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">
+        <style>.b{fill:none;stroke:currentColor;stroke-opacity:.45}.t{fill:currentColor}.a{stroke:currentColor;stroke-opacity:.5;marker-end:url(#h)}</style>
+        <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity=".5"/></marker></defs>
+        <rect class="b" x="5" y="25" width="105" height="40" rx="3"/><text class="t" x="16" y="50">4 scrapers</text>
+        <rect class="b" x="135" y="25" width="105" height="40" rx="3"/><text class="t" x="146" y="50">upsert lots</text>
+        <rect class="b" x="265" y="25" width="105" height="40" rx="3"/><text class="t" x="276" y="50">match profiles</text>
+        <rect class="b" x="395" y="25" width="105" height="40" rx="3"/><text class="t" x="406" y="50">score + LLM note</text>
+        <rect class="b" x="525" y="25" width="170" height="40" rx="3"/><text class="t" x="536" y="50">Telegram · LINE · web</text>
+        <line class="a" x1="110" y1="45" x2="133" y2="45"/><line class="a" x1="240" y1="45" x2="263" y2="45"/><line class="a" x1="370" y1="45" x2="393" y2="45"/><line class="a" x1="500" y1="45" x2="523" y2="45"/>
+      </svg>
+      <figcaption>Runs every 3 hours. A separate daily job collects final sale prices from closed auctions.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Decision 1: the LLM is the fallback, not the parser</h2>
+    <p>Natural-language search ("toyota automatic under 400k 2018+") goes through three steps:</p>
+    <ol>
+      <li><b>A deterministic grammar first.</b> Structured queries never reach a model: cheaper, faster, predictable.</li>
+      <li><b>A grounded LLM next.</b> The prompt includes the real brands, branches and condition grades that exist in current lots, so the model picks from actual values instead of guessing.</li>
+      <li><b>Snap to real data last.</b> Whatever comes back is matched against the catalogue: "NMAX" becomes "N-MAX 155", an unknown asset type is dropped instead of filtering everything out.</li>
+    </ol>
+    <p>The user sees the understood filter as chips they can edit. The search works without any LLM key at all: it just falls back to the grammar.</p>
+  </section>
+
+  <section>
+    <h2>Decision 2: the score is code, the LLM only explains</h2>
+    <ul>
+      <li>"Is this a good deal" comes from a deterministic score: value, condition, desirability and momentum, weighted by confidence. The LLM adds a short note on top and isn't part of the score.</li>
+      <li>The market anchor is the median <b>sale</b> price of comparable lots (same brand and model, year ±1), not asking prices, shown as a typical p25–p75 range instead of a falsely precise number.</li>
+      <li>Auctions grade condition differently, so grades from every source are normalised into one scale before matching.</li>
+      <li><b>Calibration loop:</b> each night the forecast for every upcoming lot is saved. Each week a report compares it with the actual sale price (fair-price error, accuracy of the "great" and "good" ratings). "Objective scoring" becomes a number I can track, and weights get tuned from data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Decision 3: assume everything fails</h2>
+    <ul>
+      <li><b>LLM:</b> one client over several providers, and a list of models tried in order, so a 429 on one model falls through to the next. With no key, enrichment switches off and the product keeps working.</li>
+      <li><b>Sources:</b> a circuit breaker per auction. Three failed runs in a row skip the source for 30 minutes, then one trial run. A source that drops to 0 lots after returning some means the parser broke, and I get an alert.</li>
+      <li><b>Jobs:</b> every critical job (ingest, sale prices, backup) writes a heartbeat. A job with no success in its window raises an alert, so a pipeline that dies quietly doesn't stay dead.</li>
+      <li><b>Data:</b> snapshots to object storage, with a restore check.</li>
+      <li><b>Admin view:</b> a daily Telegram report (lots in the last 24 h by source, active filters, matches), and one alert on failure, one on recovery, nothing in between.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Result</h2>
+    <ul>
+      <li>Live since July 2026: <b>270,000+ lots</b> from 4 auctions, <b>5,000–7,000 personal matches a week</b> through Telegram and LINE, a web catalogue in a Telegram Mini App, and Telegram Stars payments for real-time plans.</li>
+      <li>Real estate auctions are integrated behind a feature flag.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I'd do differently</h2>
+    <p>Build the calibration loop on day one. Until sale prices were collected, the score leaned on asking prices, which look like a market but aren't one. With hindsight, collecting outcomes comes before tuning the score.</p>
+  </section>
+
+  <div class="cta">
+    <a class="download" href="/" data-umami-event="case-to-cv-auction-thailand">Back to CV</a>
+    <a class="lang" href="mailto:avdekterev@gmail.com" data-umami-event="case-email-auction-thailand">Email me</a>
+    <a href="/cases/module-federation-bundle/">Next case: Module Federation bundles →</a>
+  </div>
+</main>
+</body>
+</html>

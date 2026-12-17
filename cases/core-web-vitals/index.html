@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding what hurt Core Web Vitals on article pages — Andrei Dekterev</title>
+<meta name="description" content="A Core Web Vitals investigation on article pages of a 10M+ user media site: −1 MB of duplicated JavaScript, −29% render-blocking CSS, responsive images fixed, CLS 0.12 → 0.05 in lab tests.">
+<link rel="canonical" href="https://dekterev.github.io/cases/core-web-vitals/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding what hurt Core Web Vitals on article pages">
+<meta property="og:description" content="−1 MB of duplicated JavaScript, −29% render-blocking CSS, dead srcset code, CLS 0.12 → 0.05 in lab tests.">
+<meta property="og:url" content="https://dekterev.github.io/cases/core-web-vitals/">
+<meta property="og:image" content="https://dekterev.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Finding what hurt Core Web Vitals on article pages","author":{"@type":"Person","name":"Andrei Dekterev","url":"https://dekterev.github.io/"},"datePublished":"2026-12-17"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a2b4c'/><text x='16' y='21.5' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'>AD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="https://umami-hsn7s2pupzzctt4cp509ay5f.17490000.xyz/script.js" data-website-id="b637da7b-bdb2-4cd0-9b57-7ee30dce99b0" data-domains="dekterev.github.io"></script>
+</head>
+<body>
+<main class="sheet case-page">
+  <p class="crumbs"><a href="/">Andrei Dekterev</a> / <a href="/cases/">Case studies</a></p>
+
+  <header style="display:block">
+    <h1>Finding what hurt Core Web Vitals on article pages</h1>
+    <p class="lede">In spring 2026, article pages on a 10M+ user media site got worse in Core Web Vitals, and nobody knew why. I took the investigation, wrote it up and shipped the fixes. No single big bug: several small ones that each looked fine in code review.</p>
+  </header>
+
+  <dl class="tldr">
+    <dt>Role</dt><dd>Senior Frontend Engineer · investigation, write-up and fixes were mine; reviewed and released with the team</dd>
+    <dt>When</dt><dd>August – September 2026</dd>
+    <dt>Stack</dt><dd>Vue 3, Nuxt (SSR), Module Federation</dd>
+    <dt>Product</dt><dd>Sports.ru article pages: the most-read page type of a 10M+ monthly user site</dd>
+  </dl>
+
+  <div class="metrics">
+    <div class="metric"><b>−982 KB</b><span>duplicated JavaScript removed</span></div>
+    <div class="metric"><b>−29%</b><span>render-blocking CSS</span></div>
+    <div class="metric"><b>0.12 → 0.05</b><span>CLS, pre-release lab tests</span></div>
+    <div class="metric"><b>1460 → 720 px</b><span>image width on phones</span></div>
+  </div>
+
+  <section>
+    <h2>Context</h2>
+    <p>Article pages are where search and social traffic lands, so Core Web Vitals matter for both readers and SEO. The page is rendered on the server by the host application and assembled from widgets that different teams own.</p>
+  </section>
+
+  <section>
+    <h2>Problem</h2>
+    <p>The field data for article pages dropped in spring. There was no single release to blame, and each team's widget looked fine in isolation. The question was what the browser actually downloads and renders on a real article page, not what each widget's code looks like.</p>
+  </section>
+
+  <section>
+    <h2>Constraints</h2>
+    <ul>
+      <li>Fixes touched widgets and shared packages owned by several teams.</li>
+      <li>The page carries ads and heavy embeds. Any change to loading order had to keep ad slots and SSR output intact.</li>
+      <li>Field data (CrUX) lags by weeks, so I needed lab measurements to compare changes before release.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How I investigated</h2>
+    <ul>
+      <li>Profiled real article pages on mobile and desktop.</li>
+      <li>Listed every script and stylesheet the page loads, then grouped them by owner and by whether the first paint needs them.</li>
+      <li>Compared what the server renders with what appears after hydration, to find content that shows up late and pushes the page down.</li>
+      <li>Wrote the findings up as an internal report with a ranked list of fixes, then took the fixes myself.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I found and fixed</h2>
+    <table>
+      <thead><tr><th>Finding</th><th>Fix</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><b>Responsive images that never worked.</b> The <code>srcset</code> logic existed, but a bug turned it into dead code.</td><td>Rebuilt how article body images are rendered, so <code>srcset</code> and sizes reach the browser.</td><td>Phones get 720 px images instead of 1460 px.</td></tr>
+        <tr><td><b>A layout shift we caused ourselves.</b> A recommendations block had been moved out of server-side rendering, so it appeared after first paint and pushed the content down.</td><td>Stopped the late render from pushing the content down.</td><td>CLS 0.122 → 0.054 in pre-release lab tests.</td></tr>
+        <tr><td><b>Duplicated dependencies.</b> The same libraries were bundled more than once across the page.</td><td>Deduplicated them across the host and the widgets.</td><td>−982 KB of JavaScript.</td></tr>
+        <tr><td><b>Too much render-blocking CSS and eager JavaScript.</b></td><td>Cut CSS that blocks the first render and scripts loaded before they are needed.</td><td>Render-blocking CSS −29%, eagerly loaded JS −18%.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Shipping it</h2>
+    <p>The image fix shipped first, in early September. The main page speed-up shipped later in September, after one revert and a second release. Keeping each change small and revertible is what made that cheap.</p>
+  </section>
+
+  <section>
+    <h2>How I measured it</h2>
+    <ul>
+      <li>JavaScript and CSS savings: the files the page loads, compared before and after on the same article.</li>
+      <li>CLS: lab runs on QA builds before release. These are lab numbers, not field data.</li>
+      <li>Field data (CrUX) after release is not quoted here: the numbers above are lab and build measurements.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I'd do differently</h2>
+    <ul>
+      <li>Add a performance budget to CI for the article page (JS, CSS, CLS in a lab run), so the next small regression fails a build instead of showing up in field data months later.</li>
+      <li>Add real-user monitoring next to CrUX, to see the effect of a release in days, not weeks.</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <a class="download" href="/" data-umami-event="case-to-cv-core-web-vitals">Back to CV</a>
+    <a class="lang" href="mailto:avdekterev@gmail.com" data-umami-event="case-email-core-web-vitals">Email me</a>
+    <a href="/cases/auction-thailand/">Next case: Auction Thailand →</a>
+  </div>
+</main>
+</body>
+</html>
