@@ -189,7 +189,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section class="projects">
   <h2>Сайд-проекты</h2>
-  <p class="note">Делаю и веду параллельно с основной работой: продуктовые решения, аналитика, рост и код. Все три работают на общем ките, который я сделал (SEO-цикл, уведомления, деплой и бэкапы в CI).</p>
+  <p class="note">Делаю и веду параллельно с основной работой: продуктовые решения, аналитика, рост и код. Три продукта работают на общем ките, который я сделал (SEO-цикл, уведомления, деплой и бэкапы в CI).</p>
 
   <article class="job case">
     <div class="job-head"><h3><a href="https://freedivingphuket.com" target="_blank" rel="noopener">ORO Freediving</a> <span>· сайт школы, воронка лидов и CRM</span></h3><span class="dates"><a class="ext" href="https://freedivingphuket.com" target="_blank" rel="noopener">freedivingphuket.com</a></span></div>
@@ -228,6 +228,20 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
       <dt>Результат</dt><dd>Работает с июля 2026: <b>270 000+ лотов</b> с 4 аукционов, <b>5 000–7 000 персональных совпадений</b> в неделю через Telegram и LINE. <a href="/cases/auction-thailand/" hreflang="en" data-umami-event="case-auction-ru">Кейс (EN) →</a></dd>
     </dl>
   </article>
+
+  <article class="job case">
+    <div class="job-head"><h3>Agent Memory Hub <span>· MCP-сервер для AI-агентов</span></h3><span class="dates">приватный проект</span></div>
+    <p class="where">TypeScript, Cloudflare Workers, MCP, Vectorize, эмбеддинги bge-m3, GitHub API</p>
+    <dl class="case-grid">
+      <dt class="full">Проблема</dt><dd class="full">AI-агент каждый раз начинает без контекста, а память в каждом приложении своя.</dd>
+      <dt class="full">Что сделал</dt><dd class="full"><ul>
+        <li><b>Общая память:</b> один удалённый MCP-сервер с инструментами поиска, чтения и записи по моим заметкам; каждая запись — это коммит в Git, поэтому любое изменение можно откатить.</li>
+        <li><b>Гибридный поиск:</b> результаты по ключевым словам и по эмбеддингам объединяются по рангу, поэтому вопрос на английском находит заметку на русском.</li>
+        <li><b>Ограничения:</b> отдельные права для каждого агента, защищённые пути, отказ при записи поверх устаревшей версии, блокировка массовых удалений.</li>
+      </ul></dd>
+      <dt>Результат</dt><dd>Claude, ChatGPT, Gemini и Codex работают с <b>одной базой знаний</b>; качество поиска измеряю на <b>наборе из 54 вопросов</b> (hit@3, MRR), деплой проходит только после тестов и проверки типов.</dd>
+    </dl>
+  </article>
 </section>
 
 <section>
@@ -235,9 +249,9 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <dl class="skills">
     <dt>Фронтенд</dt><dd>TypeScript, JavaScript, Vue 3 (Composition API, Pinia), Nuxt, React, SSR, HTML / CSS (SCSS), Vite, Webpack</dd>
     <dt>Архитектура и производительность</dt><dd>Микрофронтенды (Module Federation), монорепозитории (pnpm, Turborepo), оптимизация бандлов, Core Web Vitals, кеширование / CDN (Varnish)</dd>
-    <dt>Бэкенд и данные</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle)</dd>
+    <dt>Бэкенд и данные</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle), Cloudflare Workers</dd>
     <dt>Качество и доставка</dt><dd>Vitest, Jest, Testing Library, Playwright, код-ревью, Docker, GitLab CI/CD, GitHub Actions</dd>
-    <dt>Разработка с AI</dt><dd>Claude Code (скиллы агентов, MCP-серверы), интеграции LLM с фолбэками и эвалами</dd>
+    <dt>Разработка с AI</dt><dd>Claude Code (скиллы агентов), MCP-серверы, гибридный поиск (эмбеддинги), интеграции LLM с фолбэками и эвалами</dd>
     <dt>Языки</dt><dd>Английский (рабочий), русский (родной)</dd>
   </dl>
 </section>
