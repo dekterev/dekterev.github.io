@@ -136,7 +136,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <h2>Summary</h2>
   <p class="summary"><b>Full-stack engineer, 7 years</b> in commercial development: TypeScript, Node.js, Python, Vue 3 / Nuxt, React. Works from an unclear problem to a running system: requirements, technical design, integration, launch, then support and the numbers after.</p>
   <ul class="summary-list">
-    <li><b>LLM applications in production:</b> plain-language search grounded in real catalogue values (<a href="/cases/auction-thailand/">case</a>), multi-provider fallback, LLM scoring checked with model evals.</li>
+    <li><b>LLM applications in production:</b> plain-language search grounded in real catalogue values (<a href="/cases/auction-thailand/">case</a>), multi-provider fallback, LLM scoring checked with model evals; an MCP server that gives four AI agents one shared memory.</li>
     <li><b>Integrations:</b> connected online stores to a CRM through REST APIs and webhooks as the sole engineer, from requirements to support; built one CRM for leads from <b>4 channels</b>.</li>
     <li><b>Delivery at scale:</b> launched <b>6+ services end to end</b> on a platform with <b>10M+ monthly users</b>; broke down a redesign into tasks for <b>8 engineers across 5 teams</b>.</li>
     <li><b>Tools people use:</b> a release dashboard used by <b>all 15 frontend engineers</b>, plus Claude Code skills for release prep and stage deploys.</li>
@@ -158,6 +158,20 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
         <li><b>Built to fail safely:</b> several LLM providers tried in order, a circuit breaker per source, heartbeats and alerts on every critical job; a weekly report compares price forecasts with real sale prices.</li>
       </ul></dd>
       <dt>Result</dt><dd>Live since July 2026: <b>270,000+ lots</b> collected from 4 auctions, <b>5,000–7,000 personalised matches</b> delivered a week through Telegram and LINE. <a href="/cases/auction-thailand/" data-umami-event="fde-case-auction">Case study →</a></dd>
+    </dl>
+  </article>
+
+  <article class="job case open">
+    <div class="job-head"><h3>Agent Memory Hub <span>· MCP server for AI agents</span></h3><span class="dates">private</span></div>
+    <p class="where">TypeScript, Cloudflare Workers, MCP, Vectorize, bge-m3 embeddings, GitHub API</p>
+    <dl class="case-grid">
+      <dt>Problem</dt><dd>Every AI agent starts without context, and each app keeps its own separate memory.</dd>
+      <dt>Solution</dt><dd><ul>
+        <li><b>Shared memory:</b> one remote MCP server with search, read and write tools over my own notes; every write is a Git commit, so any change can be rolled back.</li>
+        <li><b>Hybrid search:</b> keyword and embedding results merged by rank, so an English question finds a Russian note.</li>
+        <li><b>Guardrails:</b> separate access rules per agent, protected paths, stale writes rejected, large deletions blocked.</li>
+      </ul></dd>
+      <dt>Result</dt><dd>Claude, ChatGPT, Gemini and Codex work from <b>one knowledge base</b>; search quality is measured on a <b>54-question test set</b> (hit@3, MRR), and deploys are gated by tests and type checks.</dd>
     </dl>
   </article>
 
@@ -235,10 +249,10 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <h2>Skills</h2>
   <dl class="skills">
     <dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL, PHP</dd>
-    <dt>LLM applications</dt><dd>LLM integrations with multi-provider fallback, grounding in real data, evals, Claude Code (agent skills, MCP servers)</dd>
+    <dt>LLM applications</dt><dd>LLM integrations with multi-provider fallback, grounding in real data, hybrid search (embeddings), evals, MCP servers, Claude Code agent skills</dd>
     <dt>Backend & integration</dt><dd>Node.js, FastAPI, REST, GraphQL, webhooks, RabbitMQ, Varnish, SQLite / Drizzle, SQLAlchemy</dd>
     <dt>Frontend</dt><dd>Vue 3, Nuxt, React, SSR, micro-frontends (Module Federation), Core Web Vitals</dd>
-    <dt>Delivery & operations</dt><dd>Docker, GitLab CI/CD, GitHub Actions, monitoring and alerts, Vitest, Jest, Playwright, code review</dd>
+    <dt>Delivery & operations</dt><dd>Docker, Cloudflare Workers, GitLab CI/CD, GitHub Actions, monitoring and alerts, Vitest, Jest, Playwright, code review</dd>
     <dt>Spoken languages</dt><dd>English (professional working), Russian (native)</dd>
   </dl>
 </section>

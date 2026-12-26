@@ -189,7 +189,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
 
 <section class="projects">
   <h2>Side Projects</h2>
-  <p class="note">Built and run alongside the main job: product decisions, analytics, growth and the code. All three share one shared kit (SEO loop, notifications, deploy and backup CI).</p>
+  <p class="note">Built and run alongside the main job: product decisions, analytics, growth and the code. The three products share one kit (SEO loop, notifications, deploy and backup CI).</p>
 
   <article class="job case">
     <div class="job-head"><h3><a href="https://freedivingphuket.com" target="_blank" rel="noopener">ORO Freediving</a> <span>· school website, lead funnel & CRM</span></h3><span class="dates"><a class="ext" href="https://freedivingphuket.com" target="_blank" rel="noopener">freedivingphuket.com</a></span></div>
@@ -228,6 +228,20 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
       <dt>Result</dt><dd>Live since July 2026: <b>270,000+ lots</b> collected from 4 auctions, <b>5,000–7,000 personalised matches</b> delivered a week through Telegram and LINE. <a href="/cases/auction-thailand/" data-umami-event="case-auction">Case study →</a></dd>
     </dl>
   </article>
+
+  <article class="job case">
+    <div class="job-head"><h3>Agent Memory Hub <span>· MCP server for AI agents</span></h3><span class="dates">private</span></div>
+    <p class="where">TypeScript, Cloudflare Workers, MCP, Vectorize, bge-m3 embeddings, GitHub API</p>
+    <dl class="case-grid">
+      <dt class="full">Problem</dt><dd class="full">Every AI agent starts without context, and each app keeps its own separate memory.</dd>
+      <dt class="full">Solution</dt><dd class="full"><ul>
+        <li><b>Shared memory:</b> one remote MCP server with search, read and write tools over my own notes; every write is a Git commit, so any change can be rolled back.</li>
+        <li><b>Hybrid search:</b> keyword and embedding results merged by rank, so an English question finds a Russian note.</li>
+        <li><b>Guardrails:</b> separate access rules per agent, protected paths, stale writes rejected, large deletions blocked.</li>
+      </ul></dd>
+      <dt>Result</dt><dd>Claude, ChatGPT, Gemini and Codex work from <b>one knowledge base</b>; search quality is measured on a <b>54-question test set</b> (hit@3, MRR), and deploys are gated by tests and type checks.</dd>
+    </dl>
+  </article>
 </section>
 
 <section>
@@ -235,9 +249,9 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);display
   <dl class="skills">
     <dt>Frontend</dt><dd>TypeScript, JavaScript, Vue 3 (Composition API, Pinia), Nuxt, React, SSR, HTML / CSS (SCSS), Vite, Webpack</dd>
     <dt>Architecture & performance</dt><dd>Micro-frontends (Module Federation), monorepos (pnpm, Turborepo), bundle optimisation, Core Web Vitals, caching / CDN (Varnish)</dd>
-    <dt>Backend & data</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle)</dd>
+    <dt>Backend & data</dt><dd>Node.js, REST, GraphQL, RabbitMQ, Python (FastAPI), SQL (SQLite / Drizzle), Cloudflare Workers</dd>
     <dt>Quality & delivery</dt><dd>Vitest, Jest, Testing Library, Playwright, code review, Docker, GitLab CI/CD, GitHub Actions</dd>
-    <dt>AI-assisted development</dt><dd>Claude Code (agent skills, MCP servers), LLM integrations with fallbacks and evals</dd>
+    <dt>AI-assisted development</dt><dd>Claude Code (agent skills), MCP servers, hybrid search (embeddings), LLM integrations with fallbacks and evals</dd>
     <dt>Languages</dt><dd>English (professional working), Russian (native)</dd>
   </dl>
 </section>
